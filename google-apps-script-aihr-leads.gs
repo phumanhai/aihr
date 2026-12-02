@@ -48,7 +48,7 @@ function doPost(e) {
 
     var row = [
       new Date(), name, clean_(data.role, 80), clean_(data.company, 120), clean_(data.size, 40),
-      phone, clean_(data.email, 120), clean_(data.interest, 60), clean_(data.source, 60),
+      "'" + phone.replace(/^'/, ''), clean_(data.email, 120), // dấu ' giữ số 0 đầu số điện thoại clean_(data.interest, 60), clean_(data.source, 60),
       data.consent === 'yes' ? 'Co' : '', clean_(data.utm_source, 100), clean_(data.utm_medium, 100),
       clean_(data.utm_campaign, 100), clean_(data.referrer, 200), clean_(data.pageUrl, 200)
     ];
