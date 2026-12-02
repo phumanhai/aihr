@@ -1,9 +1,10 @@
 // AIHR – nhận lead từ form website aihr.com.vn, ghi vào Google Sheet và gửi email báo lead mới.
-// Cập nhật: 02/12/2026 (đợt 1). Tương thích ngược: form cũ vẫn ghi được.
-// Sau khi dán code: Deploy -> Manage deployments -> sửa deployment hiện tại -> Version: New version -> Deploy
+// Cập nhật: 02/12/2026. Chủ sở hữu: phumanhai@gmail.com – project Apps Script "AIHR Leads Webhook".
+// Sửa code: Deploy -> Manage deployments -> sửa deployment hiện tại -> Version: New version -> Deploy
 // (làm như vậy để GIỮ NGUYÊN URL Web App đang dùng trong index.html).
 
-var SPREADSHEET_ID = '1nt0-2M0rY1Z71n40ruYZTTpQDrtDYh38rNrdx37OeDk';
+// Google Sheet "AIHR Leads" (phumanhai@gmail.com). Để trống nếu script gắn trực tiếp vào Sheet.
+var SPREADSHEET_ID = '1Rvb4qkNRw8y9HMUUd8M5Da78xV-nfC8kK-WWEelm-G8';
 var SHEET_NAME = 'Leads';
 var NOTIFY_EMAIL = 'phumanhai@gmail.com';
 
@@ -37,8 +38,8 @@ function doPost(e) {
       return json_({ ok: false, error: 'missing_required' });
     }
 
-    var sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEET_NAME)
-      || SpreadsheetApp.openById(SPREADSHEET_ID).insertSheet(SHEET_NAME);
+    var ss = SPREADSHEET_ID ? SpreadsheetApp.openById(SPREADSHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
     if (sheet.getLastRow() === 0) {
       sheet.appendRow(HEADERS);
     } else if (sheet.getLastColumn() < HEADERS.length) {
@@ -48,7 +49,8 @@ function doPost(e) {
 
     var row = [
       new Date(), name, clean_(data.role, 80), clean_(data.company, 120), clean_(data.size, 40),
-      "'" + phone.replace(/^'/, ''), clean_(data.email, 120), // dấu ' giữ số 0 đầu số điện thoại clean_(data.interest, 60), clean_(data.source, 60),
+      "'" + phone.replace(/^'/, ''), // dấu ' giữ số 0 đầu số điện thoại
+      clean_(data.email, 120), clean_(data.interest, 60), clean_(data.source, 60),
       data.consent === 'yes' ? 'Co' : '', clean_(data.utm_source, 100), clean_(data.utm_medium, 100),
       clean_(data.utm_campaign, 100), clean_(data.referrer, 200), clean_(data.pageUrl, 200)
     ];
@@ -62,7 +64,7 @@ function doPost(e) {
           'Họ tên: ' + name + '\nChức danh: ' + row[2] + '\nCông ty: ' + row[3] + '\nQuy mô: ' + row[4] +
           '\nĐiện thoại/Zalo: ' + phone + '\nEmail: ' + row[6] + '\nNhu cầu: ' + row[7] +
           '\nBiết đến từ: ' + row[8] + '\nUTM: ' + [row[10], row[11], row[12]].join(' / ') +
-          '\n\nMở Google Sheet: https://docs.google.com/spreadsheets/d/' + SPREADSHEET_ID
+          '\n\nMở Google Sheet: ' + ss.getUrl()
       });
     } catch (mailErr) {
       // Không để lỗi email làm mất lead: lead đã được ghi vào Sheet ở trên
