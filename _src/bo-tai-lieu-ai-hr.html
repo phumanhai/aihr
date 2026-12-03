@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bộ tài liệu AI HR cho doanh nghiệp SME – AIHR</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 18mm; }
+  :root { --navy:#061a35; --blue:#0b6fd6; --cyan:#16c7e8; --ink:#102033; --muted:#5b677a; --line:#dbe6f0; --soft:#f2f7fb; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.55; margin: 0; }
+  h1, h2, h3 { color: var(--navy); line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 19pt; margin-top: 0; }
+  h3 { font-size: 12.5pt; margin-top: 16px; }
+  p { margin: 0 0 8px; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  /* Cover */
+  .cover { height: 260mm; background: linear-gradient(150deg, #061a35 0%, #0b2b52 60%, #06343f 100%); color: #fff; padding: 22mm 18mm; position: relative; border-radius: 6px; }
+  .cover .logo { background: #fff; display: inline-block; padding: 10px 16px; border-radius: 10px; }
+  .cover .logo img { height: 46px; display: block; }
+  .cover .kicker { margin-top: 40mm; color: #7eeaff; font-weight: 700; letter-spacing: 1px; font-size: 10pt; text-transform: uppercase; }
+  .cover h1 { color: #fff; font-size: 32pt; margin: 10px 0 14px; }
+  .cover h1 span { color: #7eeaff; }
+  .cover .lead { font-size: 13pt; color: rgba(255,255,255,.85); max-width: 150mm; }
+  .cover ul { margin: 18mm 0 0; padding: 0; list-style: none; }
+  .cover li { padding: 9px 0 9px 34px; position: relative; font-size: 12pt; border-top: 1px solid rgba(183,244,255,.18); }
+  .cover li b { position: absolute; left: 0; color: #7eeaff; }
+  .cover .foot { position: absolute; left: 18mm; right: 18mm; bottom: 16mm; font-size: 9.5pt; color: rgba(255,255,255,.7); display: flex; justify-content: space-between; }
+  /* Section header */
+  .sec-kicker { color: var(--blue); font-weight: 700; font-size: 9pt; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+  .intro { color: var(--muted); margin-bottom: 12px; }
+  .note { background: var(--soft); border-left: 4px solid var(--cyan); padding: 10px 12px; border-radius: 4px; margin: 10px 0; font-size: 10pt; }
+  .warn { background: #fff7e6; border-left: 4px solid #f0a000; padding: 10px 12px; border-radius: 4px; margin: 10px 0; font-size: 10pt; }
+  /* Map table */
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 10px; font-size: 9.8pt; }
+  th { background: var(--navy); color: #fff; text-align: left; padding: 7px 8px; font-weight: 600; }
+  td { border-bottom: 1px solid var(--line); padding: 7px 8px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fbfd; }
+  td:first-child { font-weight: 700; color: var(--navy); width: 22%; }
+  /* Prompts */
+  .group { margin-top: 12px; }
+  .group h3 { border-bottom: 2px solid var(--cyan); padding-bottom: 4px; }
+  ol.prompts { padding-left: 0; list-style: none;  margin: 6px 0; }
+  ol.prompts li { counter-increment: p; position: relative; padding: 6px 0 6px 36px; border-bottom: 1px dashed var(--line); page-break-inside: avoid; }
+  ol.prompts li::before { content: counter(p); position: absolute; left: 0; top: 6px; width: 26px; height: 20px; border-radius: 6px; background: var(--blue); color: #fff; font-size: 8.5pt; font-weight: 700; text-align: center; line-height: 20px; }
+  .v { color: var(--blue); font-weight: 600; }
+  /* Checklist */
+  .check { width: 100%; }
+  .check td:first-child { width: 6%; font-weight: 400; text-align: center; }
+  .box { display: inline-block; width: 13px; height: 13px; border: 1.5px solid var(--navy); border-radius: 3px; }
+  .score td { font-weight: 400 !important; color: var(--ink) !important; }
+  /* Templates */
+  .tpl { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin: 10px 0 14px; page-break-inside: avoid; background: #fff; }
+  .tpl h3 { margin-top: 0; }
+  .tpl pre { white-space: pre-wrap; font-family: Consolas, "Segoe UI", monospace; font-size: 9.3pt; background: var(--soft); border-radius: 6px; padding: 10px 12px; margin: 6px 0 0; line-height: 1.5; }
+  .end { text-align: center; padding-top: 30mm; }
+  .end .box2 { display: inline-block; text-align: left; border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; max-width: 150mm; }
+  .end img { width: 110px; }
+</style>
+</head>
+<body>
+
+<!-- ================= COVER ================= -->
+<section class="page cover">
+  <div class="logo"><img src="../assets/logo-aihr-transparent-clean.webp" alt="AIHR"></div>
+  <div class="kicker">Tài liệu miễn phí · Phiên bản 12/2026</div>
+  <h1>Bộ tài liệu <span>AI HR</span><br>cho doanh nghiệp SME</h1>
+  <p class="lead">Bắt đầu ứng dụng AI vào công việc nhân sự hằng ngày: biết nên dùng AI ở đâu, hỏi AI thế nào cho ra kết quả dùng được, và doanh nghiệp đã sẵn sàng đến mức nào.</p>
+  <ul>
+    <li><b>01</b>Bản đồ 7 nghiệp vụ nhân sự có thể ứng dụng AI</li>
+    <li><b>02</b>50 prompt AI HR thực chiến</li>
+    <li><b>03</b>Checklist đánh giá mức độ sẵn sàng AI HR</li>
+    <li><b>04</b>Mẫu prompt chi tiết: JD, KPI, phỏng vấn, đào tạo</li>
+  </ul>
+  <div class="foot"><span>AIHR – Human Capital Intelligence</span><span>aihr.com.vn</span></div>
+</section>
+
+<!-- ================= HOW TO USE ================= -->
+<section class="page">
+  <div class="sec-kicker">Trước khi bắt đầu</div>
+  <h2>Cách dùng bộ tài liệu này</h2>
+  <p class="intro">Tài liệu viết cho HR Manager, chuyên viên nhân sự và chủ doanh nghiệp SME muốn dùng các công cụ AI phổ biến (ChatGPT, Gemini, Claude, Copilot…) vào công việc nhân sự. Không cần biết lập trình.</p>
+
+  <h3>Đọc theo thứ tự gợi ý</h3>
+  <table>
+    <tr><th>Phần</th><th>Dùng để làm gì</th><th>Thời gian</th></tr>
+    <tr><td>01. Bản đồ 7 nghiệp vụ</td><td>Chọn 1–2 nghiệp vụ nên thử AI trước, dựa trên mức độ lặp lại và rủi ro.</td><td>10 phút</td></tr>
+    <tr><td>02. 50 prompt</td><td>Copy, thay phần trong ngoặc vuông [ ] bằng thông tin của doanh nghiệp, dùng ngay.</td><td>Dùng hằng ngày</td></tr>
+    <tr><td>03. Checklist sẵn sàng</td><td>Tự chấm điểm để biết nên bắt đầu từ đâu: dữ liệu, quy trình, con người hay công cụ.</td><td>15 phút</td></tr>
+    <tr><td>04. Mẫu prompt chi tiết</td><td>4 mẫu có cấu trúc đầy đủ cho các việc quan trọng: JD, KPI, phỏng vấn, đào tạo.</td><td>Khi cần</td></tr>
+  </table>
+
+  <h3>Công thức viết prompt cho việc nhân sự</h3>
+  <p>Một prompt tốt thường có 5 phần. Thiếu phần nào, AI sẽ tự đoán và kết quả dễ chung chung:</p>
+  <table>
+    <tr><th>Thành phần</th><th>Ví dụ</th></tr>
+    <tr><td>Vai trò</td><td>“Bạn là chuyên gia tuyển dụng có kinh nghiệm trong ngành bán lẻ.”</td></tr>
+    <tr><td>Bối cảnh</td><td>“Công ty 80 nhân sự, đang mở 3 cửa hàng mới tại TP.HCM.”</td></tr>
+    <tr><td>Nhiệm vụ</td><td>“Viết mô tả công việc cho vị trí Cửa hàng trưởng.”</td></tr>
+    <tr><td>Yêu cầu đầu ra</td><td>“Dạng bảng, tối đa 1 trang, giọng văn thân thiện, có mục quyền lợi.”</td></tr>
+    <tr><td>Tiêu chí kiểm tra</td><td>“Liệt kê 3 điểm tôi cần kiểm tra lại trước khi đăng.”</td></tr>
+  </table>
+
+  <div class="warn"><b>Bảo mật dữ liệu nhân sự – nguyên tắc bắt buộc:</b> không dán vào công cụ AI công cộng các thông tin định danh hoặc nhạy cảm như họ tên kèm lương, số CCCD, số tài khoản, hồ sơ sức khỏe, kết quả kỷ luật của một người cụ thể. Hãy ẩn danh (Nhân viên A, Ứng viên 01) hoặc dùng phiên bản AI doanh nghiệp đã được công ty phê duyệt. Tuân thủ Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân.</div>
+  <div class="note"><b>Nguyên tắc “AI soạn – người duyệt”:</b> AI giúp làm nhanh bản nháp, phân tích và gợi ý. Quyết định về con người (tuyển, thưởng, đánh giá, kỷ luật) luôn do người có thẩm quyền xem xét và chịu trách nhiệm. Luôn kiểm tra lại số liệu và các quy định pháp luật mà AI đưa ra.</div>
+</section>
+
+<!-- ================= 01 MAP ================= -->
+<section class="page">
+  <div class="sec-kicker">Phần 01</div>
+  <h2>Bản đồ 7 nghiệp vụ nhân sự có thể ứng dụng AI</h2>
+  <p class="intro">Gợi ý chọn điểm bắt đầu: ưu tiên việc <b>lặp lại nhiều, tốn thời gian, rủi ro thấp</b> (ví dụ viết JD, soạn thông báo) trước; để sau những việc ảnh hưởng trực tiếp đến quyền lợi người lao động (lương, đánh giá, kỷ luật).</p>
+  <table>
+    <tr><th>Nghiệp vụ</th><th>AI hỗ trợ được gì</th><th>Đầu ra điển hình</th><th>Mức rủi ro</th></tr>
+    <tr><td>1. Tuyển dụng</td><td>Viết JD, tin tuyển dụng; tạo tiêu chí sàng lọc; gợi ý câu hỏi phỏng vấn; tóm tắt CV đã ẩn danh; soạn email mời/từ chối.</td><td>JD chuẩn, bộ câu hỏi theo năng lực, phiếu chấm phỏng vấn</td><td>Thấp – Trung bình</td></tr>
+    <tr><td>2. Hội nhập (onboarding)</td><td>Lập checklist 30-60-90 ngày; soạn cẩm nang nhân viên mới; tạo câu hỏi kiểm tra sau hội nhập.</td><td>Lộ trình hội nhập, sổ tay, bài quiz</td><td>Thấp</td></tr>
+    <tr><td>3. Đào tạo & phát triển</td><td>Phân tích nhu cầu đào tạo; thiết kế khung chương trình; viết bài giảng, tình huống, câu hỏi kiểm tra.</td><td>Khung khóa học, slide nháp, ngân hàng câu hỏi</td><td>Thấp</td></tr>
+    <tr><td>4. KPI & đánh giá</td><td>Gợi ý KPI theo vị trí; chuẩn hóa định nghĩa, công thức, nguồn dữ liệu; soạn phiếu đánh giá, gợi ý nhận xét.</td><td>Bộ KPI có công thức, phiếu đánh giá</td><td>Trung bình – Cao</td></tr>
+    <tr><td>5. C&B và chính sách</td><td>Soạn/tóm tắt chính sách; xây FAQ; so sánh phương án thưởng trên dữ liệu đã ẩn danh; giải thích cách tính cho nhân viên.</td><td>FAQ chính sách, bản tóm tắt dễ hiểu</td><td>Cao (cần đối chiếu luật)</td></tr>
+    <tr><td>6. Truyền thông nội bộ & văn hóa</td><td>Viết thông báo, bản tin, kịch bản sự kiện; truyền thông thay đổi; khảo sát gắn kết.</td><td>Thông báo, bản tin, bảng khảo sát</td><td>Thấp</td></tr>
+    <tr><td>7. Báo cáo & phân tích nhân sự</td><td>Gợi ý chỉ số cần theo dõi; viết công thức Excel/Sheets; diễn giải số liệu đã tổng hợp; soạn báo cáo cho lãnh đạo.</td><td>Báo cáo tháng, dashboard nháp, nhận định</td><td>Trung bình</td></tr>
+  </table>
+  <div class="note"><b>Gợi ý cho SME mới bắt đầu:</b> chọn 1 việc ở nhóm 1, 2 hoặc 6, dùng AI đều đặn trong 2 tuần, ghi lại thời gian tiết kiệm được và lỗi AI hay mắc. Sau đó mới mở rộng sang nhóm 4, 5, 7.</div>
+</section>
+
+<!-- ================= 02 PROMPTS ================= -->
+<section class="page">
+  <div class="sec-kicker">Phần 02</div>
+  <h2>50 prompt AI HR thực chiến</h2>
+  <p class="intro">Thay phần <span class="v">[trong ngoặc vuông]</span> bằng thông tin thật (đã ẩn danh nếu là dữ liệu cá nhân). Có thể thêm vào cuối mỗi prompt: <i>“Hỏi lại tôi nếu thiếu thông tin trước khi trả lời.”</i></p>
+
+  <div class="group"><h3>Tuyển dụng (1–10)</h3>
+  <ol class="prompts" style="counter-reset:p 0">
+    <li>Bạn là chuyên gia tuyển dụng ngành <span class="v">[ngành]</span>. Viết mô tả công việc cho vị trí <span class="v">[vị trí]</span> tại công ty <span class="v">[quy mô, địa điểm]</span>, gồm: mục đích công việc, 5–7 nhiệm vụ chính, yêu cầu bắt buộc, yêu cầu ưu tiên, quyền lợi. Trình bày dạng gạch đầu dòng, tối đa 1 trang.</li>
+    <li>Từ JD sau, viết 3 phiên bản tin tuyển dụng: một cho Facebook (thân thiện, có emoji vừa phải), một cho LinkedIn (chuyên nghiệp), một cho website tuyển dụng (đầy đủ). JD: <span class="v">[dán JD]</span></li>
+    <li>Liệt kê 5 tiêu chí sàng lọc CV quan trọng nhất cho vị trí <span class="v">[vị trí]</span>, mỗi tiêu chí có thang điểm 1–5 và mô tả thế nào là 1, 3, 5 điểm.</li>
+    <li>Đây là nội dung CV đã ẩn danh: <span class="v">[dán CV]</span>. Đối chiếu với các tiêu chí <span class="v">[dán tiêu chí]</span>, chấm điểm từng tiêu chí kèm bằng chứng trích từ CV, và nêu 3 câu hỏi cần làm rõ khi phỏng vấn.</li>
+    <li>Thiết kế 8 câu hỏi phỏng vấn hành vi (STAR) để đánh giá năng lực <span class="v">[năng lực, ví dụ: giải quyết vấn đề]</span> cho vị trí <span class="v">[vị trí]</span>. Với mỗi câu, mô tả câu trả lời tốt và dấu hiệu cảnh báo.</li>
+    <li>Tạo phiếu đánh giá phỏng vấn dạng bảng cho vị trí <span class="v">[vị trí]</span> gồm 5 năng lực, thang điểm 1–5, cột nhận xét và khuyến nghị cuối cùng (Tuyển / Cân nhắc / Không tuyển).</li>
+    <li>Viết email mời phỏng vấn cho ứng viên vị trí <span class="v">[vị trí]</span>, thời gian <span class="v">[ngày giờ]</span>, hình thức <span class="v">[trực tiếp/online]</span>, kèm những gì cần chuẩn bị. Giọng văn lịch sự, ngắn gọn.</li>
+    <li>Viết email từ chối ứng viên sau vòng phỏng vấn, tôn trọng và giữ thiện cảm với thương hiệu tuyển dụng, có lời mời giữ liên lạc cho cơ hội sau. Không nêu lý do cụ thể.</li>
+    <li>Gợi ý 10 kênh và cách tiếp cận để tuyển vị trí <span class="v">[vị trí]</span> tại <span class="v">[tỉnh/thành]</span> với ngân sách thấp. Sắp xếp theo mức độ phù hợp với doanh nghiệp SME.</li>
+    <li>Tôi có các số liệu tuyển dụng tháng này: <span class="v">[số CV, số phỏng vấn, số offer, số nhận việc theo kênh]</span>. Tính tỷ lệ chuyển đổi từng bước, chỉ ra kênh hiệu quả nhất và 3 đề xuất cải thiện.</li>
+  </ol></div>
+
+  <div class="group"><h3>Hội nhập & đào tạo (11–20)</h3>
+  <ol class="prompts" style="counter-reset:p 10">
+    <li>Lập kế hoạch hội nhập 30-60-90 ngày cho nhân viên mới vị trí <span class="v">[vị trí]</span>, mỗi giai đoạn có mục tiêu, hoạt động, người phụ trách và cách đo kết quả.</li>
+    <li>Soạn checklist ngày làm việc đầu tiên cho nhân viên mới, chia theo: HR, quản lý trực tiếp, IT, người hướng dẫn (buddy).</li>
+    <li>Từ các tài liệu nội quy sau, viết cẩm nang nhân viên mới dạng hỏi–đáp, ngôn ngữ dễ hiểu, tối đa 2 trang: <span class="v">[dán nội quy]</span></li>
+    <li>Tạo 15 câu hỏi trắc nghiệm (4 lựa chọn, có đáp án) để kiểm tra mức hiểu của nhân viên mới về <span class="v">[nội quy/quy trình]</span>.</li>
+    <li>Thiết kế bảng khảo sát nhu cầu đào tạo cho bộ phận <span class="v">[bộ phận]</span> gồm 10 câu hỏi, kết hợp câu chấm điểm và câu hỏi mở.</li>
+    <li>Từ kết quả khảo sát sau, xác định 3 nhu cầu đào tạo ưu tiên và lý do: <span class="v">[dán kết quả tổng hợp]</span></li>
+    <li>Thiết kế khung khóa học 1 ngày về <span class="v">[chủ đề]</span> cho <span class="v">[đối tượng]</span>: mục tiêu học tập, nội dung theo từng phiên, hoạt động thực hành, cách đánh giá cuối khóa.</li>
+    <li>Viết 3 tình huống thực tế (case study) về <span class="v">[chủ đề]</span> trong bối cảnh doanh nghiệp <span class="v">[ngành]</span> để học viên thảo luận nhóm, kèm câu hỏi gợi mở và đáp án tham khảo.</li>
+    <li>Chuyển nội dung sau thành dàn ý slide 10 trang, mỗi trang có tiêu đề, 3–4 ý chính và gợi ý hình minh họa: <span class="v">[dán nội dung]</span></li>
+    <li>Thiết kế phiếu đánh giá sau đào tạo theo mô hình Kirkpatrick cấp độ 1 và 2 cho khóa <span class="v">[tên khóa]</span>.</li>
+  </ol></div>
+
+  <div class="group"><h3>KPI & đánh giá hiệu suất (21–28)</h3>
+  <ol class="prompts" style="counter-reset:p 20">
+    <li>Đề xuất 5–7 KPI cho vị trí <span class="v">[vị trí]</span> thuộc bộ phận <span class="v">[bộ phận]</span>. Với mỗi KPI nêu: định nghĩa, công thức, nguồn dữ liệu, tần suất đo, tỷ trọng gợi ý.</li>
+    <li>Kiểm tra bộ KPI sau theo tiêu chí SMART, chỉ ra KPI nào mơ hồ hoặc khó đo và đề xuất cách viết lại: <span class="v">[dán bộ KPI]</span></li>
+    <li>Chuyển mục tiêu năm của công ty <span class="v">[mục tiêu]</span> thành mục tiêu cho bộ phận <span class="v">[bộ phận]</span> và cho vị trí <span class="v">[vị trí]</span>, đảm bảo liên kết từ trên xuống.</li>
+    <li>Xây khung năng lực cho vị trí <span class="v">[vị trí]</span> gồm 5 năng lực, mỗi năng lực có 4 cấp độ với mô tả hành vi quan sát được.</li>
+    <li>Soạn mẫu phiếu tự đánh giá cuối kỳ cho nhân viên, gồm kết quả công việc, năng lực, khó khăn, đề xuất hỗ trợ và mục tiêu kỳ tới.</li>
+    <li>Gợi ý cách viết nhận xét đánh giá mang tính xây dựng cho nhân viên có kết quả <span class="v">[mô tả kết quả, đã ẩn danh]</span>: ghi nhận điểm mạnh, chỉ ra điểm cần cải thiện cụ thể, đề xuất hành động.</li>
+    <li>Soạn kịch bản buổi trao đổi đánh giá 1:1 trong 30 phút giữa quản lý và nhân viên, gồm câu mở đầu, câu hỏi gợi mở, cách xử lý khi nhân viên không đồng ý.</li>
+    <li>Lập mẫu kế hoạch cải thiện hiệu suất (PIP) 60 ngày cho vị trí <span class="v">[vị trí]</span>, có mục tiêu đo được, mốc kiểm tra và hỗ trợ từ quản lý.</li>
+  </ol></div>
+
+  <div class="group"><h3>C&B và chính sách (29–35)</h3>
+  <ol class="prompts" style="counter-reset:p 28">
+    <li>Tóm tắt chính sách sau thành bản 1 trang dễ hiểu cho nhân viên, giữ nguyên các con số và điều kiện: <span class="v">[dán chính sách]</span></li>
+    <li>Từ chính sách <span class="v">[tên chính sách]</span>, viết 15 câu hỏi thường gặp kèm câu trả lời ngắn gọn để làm FAQ nội bộ.</li>
+    <li>So sánh 2 phương án thưởng cuối năm sau trên dữ liệu đã ẩn danh: <span class="v">[mô tả 2 phương án + dữ liệu]</span>. Nêu ưu, nhược điểm, tác động chi phí và rủi ro về cảm nhận công bằng.</li>
+    <li>Giải thích cho nhân viên cách tính <span class="v">[khoản thu nhập/phụ cấp]</span> theo chính sách công ty bằng một ví dụ cụ thể với số liệu giả định.</li>
+    <li>Rà soát bản nháp quy chế <span class="v">[tên quy chế]</span> và liệt kê các điểm có thể chưa rõ ràng, mâu thuẫn hoặc cần đối chiếu với Bộ luật Lao động hiện hành. Ghi rõ điểm nào tôi cần hỏi luật sư.</li>
+    <li>Soạn thông báo điều chỉnh chính sách <span class="v">[nội dung thay đổi]</span>, giải thích lý do, ngày hiệu lực và kênh giải đáp thắc mắc.</li>
+    <li>Đề xuất cấu trúc bảng lương theo ngạch – bậc cho <span class="v">[số]</span> nhóm vị trí, giải thích nguyên tắc xếp bậc và cách tăng lương. Chỉ cần khung, không cần số tiền cụ thể.</li>
+  </ol></div>
+
+  <div class="group"><h3>Truyền thông nội bộ & văn hóa (36–42)</h3>
+  <ol class="prompts" style="counter-reset:p 35">
+    <li>Viết thông báo nội bộ về <span class="v">[sự kiện/thay đổi]</span>, giọng văn <span class="v">[trang trọng/thân thiện]</span>, dưới 200 chữ, có tiêu đề hấp dẫn.</li>
+    <li>Lên dàn ý bản tin nội bộ tháng <span class="v">[tháng]</span> gồm 5 mục: tin công ty, gương mặt tiêu biểu, chia sẻ kiến thức, sự kiện sắp tới, góc vui.</li>
+    <li>Viết kịch bản chương trình <span class="v">[sự kiện, ví dụ: Year End Party]</span> dài <span class="v">[thời lượng]</span>, gồm các phần, lời dẫn MC và trò chơi gắn với giá trị cốt lõi <span class="v">[giá trị]</span>.</li>
+    <li>Công ty sắp <span class="v">[thay đổi lớn: tái cấu trúc, áp dụng phần mềm mới…]</span>. Lập kế hoạch truyền thông thay đổi 4 tuần: thông điệp chính, đối tượng, kênh, thời điểm, câu hỏi nhân viên có thể lo lắng.</li>
+    <li>Thiết kế khảo sát mức độ gắn kết nhân viên gồm 15 câu (thang 1–5) và 3 câu hỏi mở, chia theo các nhóm yếu tố.</li>
+    <li>Từ các bình luận khảo sát đã ẩn danh sau, nhóm thành chủ đề, đếm số lần xuất hiện và đề xuất 3 hành động ưu tiên: <span class="v">[dán bình luận]</span></li>
+    <li>Viết 5 câu chuyện ngắn minh họa giá trị cốt lõi <span class="v">[giá trị]</span> để dùng trong đào tạo hội nhập và truyền thông nội bộ.</li>
+  </ol></div>
+
+  <div class="group"><h3>Báo cáo & phân tích nhân sự (43–50)</h3>
+  <ol class="prompts" style="counter-reset:p 42">
+    <li>Đề xuất 10 chỉ số nhân sự quan trọng mà CEO doanh nghiệp <span class="v">[quy mô]</span> nên xem hằng tháng, kèm công thức và ý nghĩa.</li>
+    <li>Viết công thức Google Sheets/Excel để tính tỷ lệ nghỉ việc theo tháng từ bảng có các cột <span class="v">[tên cột]</span>. Giải thích từng bước.</li>
+    <li>Từ số liệu tổng hợp sau, viết phần nhận định 5 gạch đầu dòng cho báo cáo nhân sự tháng gửi ban giám đốc: <span class="v">[dán số liệu]</span></li>
+    <li>Phân tích nguyên nhân có thể khiến tỷ lệ nghỉ việc ở bộ phận <span class="v">[bộ phận]</span> tăng từ <span class="v">[x%]</span> lên <span class="v">[y%]</span>. Liệt kê giả thuyết và dữ liệu cần thu thập để kiểm chứng từng giả thuyết.</li>
+    <li>Thiết kế bố cục dashboard nhân sự 1 trang gồm các khối: quân số, tuyển dụng, nghỉ việc, đào tạo, chi phí. Gợi ý loại biểu đồ cho từng khối.</li>
+    <li>Soạn mẫu câu hỏi phỏng vấn nghỉ việc (exit interview) gồm 10 câu, giúp tìm ra nguyên nhân thật mà nhân viên ngại nói.</li>
+    <li>Ước tính chi phí khi một nhân viên vị trí <span class="v">[vị trí]</span> nghỉ việc, gồm chi phí tuyển thay thế, đào tạo, năng suất bị mất. Dùng số liệu giả định và ghi rõ giả định.</li>
+    <li>Tôi là HR Manager, cần trình bày đề xuất <span class="v">[đề xuất]</span> với CEO trong 5 phút. Viết dàn ý thuyết phục: vấn đề, số liệu, giải pháp, chi phí – lợi ích, bước tiếp theo.</li>
+  </ol></div>
+</section>
+
+<!-- ================= 03 CHECKLIST ================= -->
+<section class="page">
+  <div class="sec-kicker">Phần 03</div>
+  <h2>Checklist đánh giá mức độ sẵn sàng AI HR</h2>
+  <p class="intro">Tick vào ô nếu câu đúng với doanh nghiệp của anh/chị. Mỗi ô tick = 1 điểm. Tổng tối đa 20 điểm.</p>
+
+  <h3>A. Dữ liệu & tài liệu</h3>
+  <table class="check">
+    <tr><td><span class="box"></span></td><td>Có danh sách nhân sự cập nhật, lưu tập trung (Excel/Sheets hoặc phần mềm), không nằm rải rác nhiều file.</td></tr>
+    <tr><td><span class="box"></span></td><td>JD của các vị trí chính đã được viết và cập nhật trong 12 tháng gần đây.</td></tr>
+    <tr><td><span class="box"></span></td><td>Nội quy, chính sách, quy trình nhân sự có bản mới nhất ở một nơi dễ tìm.</td></tr>
+    <tr><td><span class="box"></span></td><td>Có quy định ai được xem dữ liệu nhân sự nào (phân quyền).</td></tr>
+    <tr><td><span class="box"></span></td><td>Biểu mẫu nhân sự (đánh giá, đề xuất, nghỉ phép…) đã được chuẩn hóa.</td></tr>
+  </table>
+
+  <h3>B. Quy trình</h3>
+  <table class="check">
+    <tr><td><span class="box"></span></td><td>Quy trình tuyển dụng có các bước rõ ràng và người phụ trách từng bước.</td></tr>
+    <tr><td><span class="box"></span></td><td>Có quy trình hội nhập nhân viên mới được áp dụng thống nhất.</td></tr>
+    <tr><td><span class="box"></span></td><td>KPI hoặc mục tiêu công việc đã được giao cho phần lớn vị trí.</td></tr>
+    <tr><td><span class="box"></span></td><td>Báo cáo nhân sự được làm định kỳ (tháng/quý) với các chỉ số cố định.</td></tr>
+    <tr><td><span class="box"></span></td><td>Biết rõ 3 việc nhân sự đang tốn thời gian nhất mỗi tuần.</td></tr>
+  </table>
+
+  <h3>C. Con người</h3>
+  <table class="check">
+    <tr><td><span class="box"></span></td><td>Lãnh đạo ủng hộ việc thử nghiệm AI trong công việc nhân sự.</td></tr>
+    <tr><td><span class="box"></span></td><td>Ít nhất 1 người trong đội HR đã dùng công cụ AI cho công việc thật.</td></tr>
+    <tr><td><span class="box"></span></td><td>Đội HR sẵn sàng dành 1–2 giờ/tuần để học và thử công cụ mới.</td></tr>
+    <tr><td><span class="box"></span></td><td>Có người có thể đứng ra làm đầu mối thử nghiệm và chia sẻ cách làm.</td></tr>
+    <tr><td><span class="box"></span></td><td>Nhân viên được phổ biến quy tắc không đưa dữ liệu cá nhân vào AI công cộng.</td></tr>
+  </table>
+
+  <h3>D. Công cụ & quản trị</h3>
+  <table class="check">
+    <tr><td><span class="box"></span></td><td>Doanh nghiệp dùng email/lưu trữ chung (Google Workspace, Microsoft 365…).</td></tr>
+    <tr><td><span class="box"></span></td><td>Đã chọn được (hoặc sẵn sàng chọn) công cụ AI chính thức cho công việc.</td></tr>
+    <tr><td><span class="box"></span></td><td>Có quy định về việc dùng AI: dùng cho việc gì, không dùng cho việc gì.</td></tr>
+    <tr><td><span class="box"></span></td><td>Có cách đo hiệu quả sau khi áp dụng (thời gian tiết kiệm, chất lượng đầu ra).</td></tr>
+    <tr><td><span class="box"></span></td><td>Có ngân sách nhỏ cho công cụ hoặc đào tạo AI trong năm nay.</td></tr>
+  </table>
+
+  <h3>Đọc kết quả</h3>
+  <table class="score">
+    <tr><th>Điểm</th><th>Mức độ</th><th>Nên bắt đầu từ đâu</th></tr>
+    <tr><td><b>0 – 7</b></td><td>Khởi động</td><td>Chuẩn hóa dữ liệu và tài liệu cơ bản (JD, danh sách nhân sự, nội quy). Song song, cho đội HR dùng thử AI với các việc rủi ro thấp như soạn thông báo, viết JD.</td></tr>
+    <tr><td><b>8 – 14</b></td><td>Sẵn sàng thử nghiệm</td><td>Chọn 1–2 nghiệp vụ trong Bản đồ phần 01, chạy thử 4–6 tuần, đo thời gian tiết kiệm. Ban hành quy tắc dùng AI và bảo mật dữ liệu.</td></tr>
+    <tr><td><b>15 – 20</b></td><td>Sẵn sàng mở rộng</td><td>Xây trợ lý AI nội bộ cho FAQ chính sách, tự động hóa báo cáo, kết nối form – bảng tính – email. Cân nhắc dashboard nhân sự cho lãnh đạo.</td></tr>
+  </table>
+</section>
+
+<!-- ================= 04 TEMPLATES ================= -->
+<section class="page">
+  <div class="sec-kicker">Phần 04</div>
+  <h2>Mẫu prompt chi tiết: JD, KPI, phỏng vấn, đào tạo</h2>
+  <p class="intro">Các mẫu dưới đây dài hơn vì cho AI đủ bối cảnh và tiêu chí. Copy nguyên khối, điền phần [ ], gửi một lần.</p>
+
+  <div class="tpl"><h3>Mẫu 1 – Mô tả công việc (JD)</h3>
+<pre>Vai trò: Bạn là chuyên gia nhân sự có kinh nghiệm xây dựng JD cho doanh nghiệp SME tại Việt Nam.
+
+Bối cảnh:
+- Công ty: [ngành], [số nhân sự], [địa điểm]
+- Vị trí: [tên vị trí], báo cáo cho [cấp trên], quản lý [số người/không]
+- Lý do tuyển: [mở rộng/thay thế]
+- Mức lương dự kiến: [khoảng lương hoặc "không công bố"]
+
+Nhiệm vụ: Viết JD gồm các mục:
+1. Mục đích công việc (2 câu)
+2. Nhiệm vụ chính (5–7 ý, bắt đầu bằng động từ, sắp theo mức độ quan trọng)
+3. Kết quả mong đợi sau 3 tháng và 12 tháng
+4. Yêu cầu bắt buộc / Yêu cầu ưu tiên (tách riêng)
+5. Quyền lợi
+6. 3 năng lực cốt lõi để đánh giá khi phỏng vấn
+
+Yêu cầu đầu ra: tiếng Việt, tối đa 1 trang, không dùng từ phân biệt giới tính, tuổi, ngoại hình, quê quán.
+
+Kiểm tra: Cuối cùng, liệt kê 3 điểm tôi nên xác nhận lại với quản lý trực tiếp.</pre></div>
+
+  <div class="tpl"><h3>Mẫu 2 – Bộ KPI cho một vị trí</h3>
+<pre>Vai trò: Bạn là chuyên gia quản trị hiệu suất.
+
+Bối cảnh:
+- Vị trí: [tên vị trí] thuộc bộ phận [bộ phận]
+- Mục tiêu năm của bộ phận: [mục tiêu]
+- Dữ liệu hiện có để đo: [phần mềm bán hàng, chấm công, bảng tính…]
+- Chu kỳ đánh giá: [tháng/quý]
+
+Nhiệm vụ: Đề xuất 5–7 KPI. Trình bày dạng bảng gồm các cột:
+Tên KPI | Định nghĩa | Công thức | Nguồn dữ liệu | Tần suất | Ngưỡng Đạt / Tốt / Xuất sắc | Tỷ trọng (%)
+
+Yêu cầu:
+- Tổng tỷ trọng = 100%
+- Có ít nhất 1 KPI về chất lượng, không chỉ số lượng
+- Chỉ dùng KPI đo được bằng dữ liệu hiện có
+
+Kiểm tra: Chỉ ra KPI nào dễ bị "làm đẹp số" và cách phòng tránh.</pre></div>
+
+  <div class="tpl"><h3>Mẫu 3 – Bộ câu hỏi phỏng vấn theo năng lực</h3>
+<pre>Vai trò: Bạn là chuyên gia tuyển dụng, phỏng vấn theo năng lực.
+
+Bối cảnh:
+- Vị trí: [tên vị trí], cấp độ [nhân viên/chuyên viên/quản lý]
+- 4 năng lực cần đánh giá: [năng lực 1], [năng lực 2], [năng lực 3], [năng lực 4]
+- Thời lượng phỏng vấn: [45/60] phút
+
+Nhiệm vụ: Với mỗi năng lực, tạo:
+- 2 câu hỏi hành vi theo phương pháp STAR
+- 1 câu hỏi tình huống giả định gắn với công việc thật của vị trí
+- Biểu hiện câu trả lời mức 1, 3, 5 điểm
+- 1 câu hỏi đào sâu (follow-up)
+
+Cuối cùng: gợi ý phân bổ thời gian cho buổi phỏng vấn và phiếu chấm điểm dạng bảng.
+
+Lưu ý: không hỏi về tình trạng hôn nhân, kế hoạch sinh con, tôn giáo, sức khỏe không liên quan công việc.</pre></div>
+
+  <div class="tpl"><h3>Mẫu 4 – Thiết kế chương trình đào tạo nội bộ</h3>
+<pre>Vai trò: Bạn là chuyên gia thiết kế đào tạo (instructional designer).
+
+Bối cảnh:
+- Chủ đề: [chủ đề]
+- Học viên: [đối tượng, số người, trình độ hiện tại]
+- Vấn đề công việc cần giải quyết: [mô tả]
+- Thời lượng: [số buổi × số giờ], hình thức [trực tiếp/online]
+
+Nhiệm vụ:
+1. Viết 3–5 mục tiêu học tập (học viên làm được gì sau khóa, dùng động từ đo được)
+2. Chia nội dung theo từng phiên: thời gian, nội dung, hoạt động, tài liệu cần
+3. Ít nhất 40% thời lượng là thực hành/thảo luận
+4. Bài kiểm tra cuối khóa: 10 câu trắc nghiệm + 1 bài tập tình huống
+5. Cách đo hiệu quả sau 30 ngày tại nơi làm việc
+
+Yêu cầu đầu ra: dạng bảng cho phần 2, các phần còn lại dạng gạch đầu dòng.</pre></div>
+</section>
+
+<!-- ================= END ================= -->
+<section class="page end">
+  <div class="box2">
+    <div class="sec-kicker">Bước tiếp theo</div>
+    <h2>Muốn áp dụng AI HR bài bản cho doanh nghiệp?</h2>
+    <p>AIHR đồng hành cùng doanh nghiệp SME qua đào tạo, tư vấn nghiệp vụ và Product Lab: chuẩn hóa dữ liệu nhân sự, xây trợ lý AI nội bộ, thiết kế workflow và dashboard nhân sự.</p>
+    <p><b>Chuyên gia:</b> Ngô Phú Mạnh – HRD &amp; AI HR Architect<br>
+       <b>Website:</b> aihr.com.vn<br>
+       <b>Zalo:</b> 098 342 3822</p>
+    <p><img src="../assets/zalo-qr-0983423822.png" alt="QR Zalo AIHR"></p>
+    <p style="color:#5b677a;font-size:9pt">© 2026 AIHR – Human Capital Intelligence. Tài liệu được chia sẻ miễn phí cho mục đích tham khảo nội bộ doanh nghiệp. Các prompt chỉ là gợi ý; kết quả AI cần được người có chuyên môn kiểm tra trước khi sử dụng.</p>
+  </div>
+</section>
+</body>
+</html>

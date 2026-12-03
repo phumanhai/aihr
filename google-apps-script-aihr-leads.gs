@@ -7,6 +7,9 @@
 var SPREADSHEET_ID = '1Rvb4qkNRw8y9HMUUd8M5Da78xV-nfC8kK-WWEelm-G8';
 var SHEET_NAME = 'Leads';
 var NOTIFY_EMAIL = 'phumanhai@gmail.com';
+// Link bộ tài liệu gửi tự động cho người đăng ký có điền email
+var GUIDE_URL = 'https://aihr.com.vn/tai-lieu/bo-tai-lieu-ai-hr.pdf';
+var ZALO_URL = 'https://zalo.me/0983423822';
 
 var HEADERS = [
   'Thoi gian', 'Ho va ten', 'Chuc danh', 'Cong ty', 'Quy mo nhan su',
@@ -70,8 +73,51 @@ function doPost(e) {
       // Không để lỗi email làm mất lead: lead đã được ghi vào Sheet ở trên
     }
 
-    return json_({ ok: true });
+    // Gửi bộ tài liệu cho người đăng ký (nếu email hợp lệ)
+    var email = row[6];
+    var guideSent = false;
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      try {
+        sendGuide_(email, name);
+        guideSent = true;
+      } catch (guideErr) {
+        // Hết hạn mức gửi mail hoặc lỗi khác: lead vẫn đã được lưu
+      }
+    }
+
+    return json_({ ok: true, guide: guideSent });
   } catch (err) {
     return json_({ ok: false, error: 'server_error' });
   }
+}
+
+function esc_(v) {
+  return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function sendGuide_(email, name) {
+  var hi = 'Chào anh/chị ' + name + ',';
+  MailApp.sendEmail({
+    to: email,
+    replyTo: NOTIFY_EMAIL,
+    name: 'AIHR – Human Capital Intelligence',
+    subject: 'Bộ tài liệu AI HR anh/chị đã đăng ký',
+    body: hi + '\n\n' +
+      'Cảm ơn anh/chị đã đăng ký nhận tài liệu tại aihr.com.vn.\n\n' +
+      'Tải bộ tài liệu AI HR (PDF, 12 trang): ' + GUIDE_URL + '\n\n' +
+      'Bộ tài liệu gồm: bản đồ ứng dụng AI cho 7 mảng nhân sự, 50 prompt dùng ngay, ' +
+      'checklist mức độ sẵn sàng và 4 mẫu prompt chi tiết (JD, KPI, phỏng vấn, đào tạo).\n\n' +
+      'Cần trao đổi thêm, anh/chị trả lời email này hoặc nhắn Zalo 098 342 3822: ' + ZALO_URL + '\n\n' +
+      'Ngô Phú Mạnh\nAIHR – Human Capital Intelligence\nhttps://aihr.com.vn',
+    htmlBody:
+      '<div style="font-family:Segoe UI,Arial,sans-serif;font-size:15px;line-height:1.6;color:#102033;max-width:560px">' +
+      '<p>' + esc_(hi) + '</p>' +
+      '<p>Cảm ơn anh/chị đã đăng ký nhận tài liệu tại aihr.com.vn. Bộ tài liệu AI HR (PDF, 12 trang) gồm:</p>' +
+      '<ul><li>Bản đồ ứng dụng AI cho 7 mảng nhân sự</li><li>50 prompt dùng ngay cho công việc HR</li>' +
+      '<li>Checklist đánh giá mức độ sẵn sàng</li><li>4 mẫu prompt chi tiết: JD, KPI, phỏng vấn, đào tạo</li></ul>' +
+      '<p style="margin:24px 0"><a href="' + GUIDE_URL + '" style="background:#0b6fd6;color:#fff;text-decoration:none;' +
+      'padding:12px 22px;border-radius:999px;font-weight:600">Tải bộ tài liệu (PDF)</a></p>' +
+      '<p>Cần trao đổi thêm, anh/chị trả lời email này hoặc nhắn <a href="' + ZALO_URL + '">Zalo 098 342 3822</a>.</p>' +
+      '<p>Ngô Phú Mạnh<br>AIHR – Human Capital Intelligence<br><a href="https://aihr.com.vn">aihr.com.vn</a></p></div>'
+  });
 }

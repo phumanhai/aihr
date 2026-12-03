@@ -9,7 +9,10 @@ Landing page AIHR – Human Capital Intelligence. HTML/CSS/JS thuần, chạy tr
 |-- index.html                     trang chính (HTML + CSS + JS nội bộ)
 |-- chinh-sach-bao-mat.html        chính sách bảo mật (form dẫn link tới đây)
 |-- google-apps-script-aihr-leads.gs  code Apps Script nhận lead -> Google Sheet + email báo lead
-|-- robots.txt, sitemap.xml        cho Google
+|-- blog/                          blog (SINH TỰ ĐỘNG – không sửa tay, xem mục Blog)
+|-- tai-lieu/bo-tai-lieu-ai-hr.pdf  tài liệu miễn phí gửi cho người đăng ký
+|-- _src/                          nguồn: bài blog, HTML của PDF (GitHub Pages không xuất bản)
+|-- robots.txt, sitemap.xml        cho Google (sitemap do _src/blog/build.py sinh)
 |-- favicon.ico, apple-touch-icon.png
 |-- CNAME
 `-- assets/
@@ -54,6 +57,23 @@ ffmpeg -i anh.png -vf "scale=800:-2" -c:v libwebp -quality 80 anh.webp
 3. Deploy -> **Manage deployments** -> bấm biểu tượng bút ở deployment đang dùng -> Version: **New version** -> Deploy.
    (Không chọn "New deployment", vì như vậy URL sẽ đổi và phải sửa lại `index.html`.)
 4. Lần đầu sẽ được hỏi cấp quyền gửi email (MailApp) -> cho phép.
+
+Script gửi email báo lead cho chủ web và tự gửi link bộ tài liệu PDF cho người đăng ký có điền email.
+
+## Blog
+
+- Mỗi bài là một file `_src/blog/posts/<slug>.html`: dòng đầu là JSON (title, description, date, image, image_alt), phần sau là thân bài HTML.
+- Thêm slug vào danh sách `ORDER` trong `_src/blog/build.py`, rồi chạy `python _src/blog/build.py` để sinh `blog/` và `sitemap.xml`.
+- Giao diện blog: `assets/blog.css`.
+
+## Bộ tài liệu PDF
+
+Sửa `_src/bo-tai-lieu-ai-hr.html`, chạy `python -m http.server 8090` rồi in ra PDF bằng Edge:
+`msedge --headless=new --no-pdf-header-footer --print-to-pdf=tai-lieuo-tai-lieu-ai-hr.pdf http://localhost:8090/_src/bo-tai-lieu-ai-hr.html`
+
+## Google Analytics 4
+
+Mã đo lường đặt ở biến `GA_ID` trong `assets/analytics.js` (mọi trang đều nạp file này). Sự kiện: `phone_click`, `zalo_click`, `email_click`, `generate_lead`.
 
 ## Xem thử trên máy
 

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://aihr.com.vn/</loc>
-    <lastmod>2026-12-02</lastmod>
-  </url>
-  <url>
-    <loc>https://aihr.com.vn/chinh-sach-bao-mat.html</loc>
-    <lastmod>2026-12-02</lastmod>
-  </url>
+  <url><loc>https://aihr.com.vn/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://aihr.com.vn/blog/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://aihr.com.vn/blog/lo-trinh-ai-hr-cho-sme/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://aihr.com.vn/blog/ung-dung-ai-trong-tuyen-dung/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://aihr.com.vn/blog/chatgpt-cho-nguoi-lam-nhan-su/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://aihr.com.vn/blog/xay-dung-kpi-bang-ai/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://aihr.com.vn/blog/tro-ly-ai-hoi-dap-chinh-sach-nhan-su/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://aihr.com.vn/chinh-sach-bao-mat.html</loc><lastmod>2026-12-03</lastmod></url>
 </urlset>
