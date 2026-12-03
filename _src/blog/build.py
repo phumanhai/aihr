@@ -127,7 +127,7 @@ def build_post(p, others):
 <header class="post-head">
 <h1>{e(p["title"])}</h1>
 <p class="post-meta">{e(AUTHOR["name"])} – HRD &amp; AI HR Architect · <time datetime="{p["date"]}">{vn_date(p["date"])}</time> · {p["minutes"]} phút đọc</p>
-<img class="post-img" src="/{p["image"]}" alt="{e(p["image_alt"])}" width="800" height="390"/>
+<img class="post-img" src="/{p["image"]}?v=2" alt="{e(p["image_alt"])}" width="800" height="390"/>
 </header>
 <nav class="toc" aria-label="Mục lục"><strong>Nội dung chính</strong><ol>{toc}</ol></nav>
 <div class="post-body">
@@ -152,7 +152,7 @@ def build_index(posts):
           "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": p["url"], "datePublished": p["date"]} for p in posts]}
     out = HEAD.format(title="Blog AI HR – Ứng dụng AI cho Phòng Nhân sự SME | AIHR", desc=e(desc), url=url, og_type="website",
                       og_title="Blog AI HR – AIHR", SITE=SITE, ld=ld_json(ld), blog_current=' aria-current="page"')
-    cards = "".join(f"""<article class="card"><a href="/blog/{p["slug"]}/"><img src="/{p["image"]}" alt="" width="800" height="390" loading="lazy"/>
+    cards = "".join(f"""<article class="card"><a href="/blog/{p["slug"]}/"><img src="/{p["image"]}?v=2" alt="" width="800" height="390" loading="lazy"/>
 <h2>{e(p["title"])}</h2></a><p>{e(p["description"])}</p><p class="post-meta"><time datetime="{p["date"]}">{vn_date(p["date"])}</time> · {p["minutes"]} phút đọc</p></article>""" for p in posts)
     out += f"""<main id="noi-dung" class="bw">
 <header class="blog-head"><p class="eyebrow">Blog AIHR</p><h1>Ứng dụng AI cho Phòng Nhân sự</h1>

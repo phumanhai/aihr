@@ -38,6 +38,14 @@ Chuyển PNG sang WebP bằng FFmpeg:
 ffmpeg -i anh.png -vf "scale=800:-2" -c:v libwebp -quality 80 anh.webp
 ```
 
+**Tông màu ảnh minh họa (03/12/2026):** 8 ảnh minh họa đã chuyển sang tông "xám xanh dịu" (bớt neon AI). Ảnh gốc màu xanh neon lưu trong `_src/anh-goc/`. Ảnh mới cùng tông thì áp bộ lọc:
+
+```bash
+ffmpeg -i _src/anh-goc/anh.webp -vf "eq=saturation=0.35:contrast=0.85:brightness=0.06,curves=all='0/0.16 0.5/0.55 1/0.97',colorbalance=rs=.05:bs=-.06" -c:v libwebp -quality 85 assets/anh.webp
+```
+
+Khi thay ảnh giữ nguyên tên file, tăng số `?v=` trong link ảnh (index.html, `_src/blog/build.py`) để trình duyệt khách tải bản mới.
+
 ## Form đăng ký -> Google Sheet
 
 - Form kiểm tra dữ liệu ở trình duyệt: bắt buộc Họ tên, Số điện thoại, tick đồng ý; email (nếu nhập) phải đúng định dạng.
