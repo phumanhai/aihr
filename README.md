@@ -73,7 +73,7 @@ Sửa `_src/bo-tai-lieu-ai-hr.html`, chạy `python -m http.server 8090` rồi i
 
 ## Google Analytics 4
 
-Mã đo lường đặt ở biến `GA_ID` trong `assets/analytics.js` (mọi trang đều nạp file này). Sự kiện: `phone_click`, `zalo_click`, `email_click`, `generate_lead`.
+Mã đo lường G-4V54RJL8W0 (tài khoản GA "NPM Business", property "AIHR - aihr.com.vn") đặt ở biến `GA_ID` trong `assets/analytics.js` (mọi trang đều nạp file này). Sự kiện: `phone_click`, `zalo_click`, `email_click`, `generate_lead`.
 
 ## Xem thử trên máy
 

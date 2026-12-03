@@ -7,7 +7,7 @@
    - generate_lead : gửi form đăng ký thành công (gọi từ index.html)
    Lượt tải PDF được GA4 tự ghi nhận (file_download) khi bật Enhanced measurement. */
 (function () {
-  var GA_ID = '';
+  var GA_ID = 'G-4V54RJL8W0';
   if (!GA_ID || location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
     window.aihrTrack = function () {};
     return;
