@@ -77,7 +77,7 @@ Script gửi email báo lead cho chủ web và tự gửi link bộ tài liệu 
 ## Bộ tài liệu PDF
 
 Sửa `_src/bo-tai-lieu-ai-hr.html`, chạy `python -m http.server 8090` rồi in ra PDF bằng Edge:
-`msedge --headless=new --no-pdf-header-footer --print-to-pdf=tai-lieuo-tai-lieu-ai-hr.pdf http://localhost:8090/_src/bo-tai-lieu-ai-hr.html`
+`msedge --headless=new --no-pdf-header-footer --print-to-pdf=tai-lieu/bo-tai-lieu-ai-hr.pdf http://localhost:8090/_src/bo-tai-lieu-ai-hr.html`
 
 ## Google Analytics 4
 
