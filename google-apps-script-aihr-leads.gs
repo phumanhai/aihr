@@ -101,22 +101,22 @@ function sendGuide_(email, name) {
     to: email,
     replyTo: NOTIFY_EMAIL,
     name: 'AIHR – Human Capital Intelligence',
-    subject: 'Bộ tài liệu AI HR anh/chị đã đăng ký',
+    subject: 'Tài liệu Bản đồ AI Agent cho Phòng Nhân sự anh/chị đã đăng ký',
     body: hi + '\n\n' +
       'Cảm ơn anh/chị đã đăng ký nhận tài liệu tại aihr.com.vn.\n\n' +
-      'Tải bộ tài liệu AI HR (PDF, 12 trang): ' + GUIDE_URL + '\n\n' +
-      'Bộ tài liệu gồm: bản đồ ứng dụng AI cho 7 mảng nhân sự, 50 prompt dùng ngay, ' +
-      'checklist mức độ sẵn sàng và 4 mẫu prompt chi tiết (JD, KPI, phỏng vấn, đào tạo).\n\n' +
+      'Tải tài liệu Bản đồ AI Agent cho Phòng Nhân sự (PDF): ' + GUIDE_URL + '\n\n' +
+      'Tài liệu gồm: bản đồ 6 AI Agent HR, mẫu thiết kế Agent kèm ví dụ, kế hoạch thử nghiệm 30 ngày, ' +
+      'quy tắc quản trị dữ liệu, checklist sẵn sàng; phụ lục 50 prompt và 4 mẫu chi tiết.\n\n' +
       'Cần trao đổi thêm, anh/chị trả lời email này hoặc nhắn Zalo 098 342 3822: ' + ZALO_URL + '\n\n' +
       'Ngô Phú Mạnh\nAIHR – Human Capital Intelligence\nhttps://aihr.com.vn',
     htmlBody:
       '<div style="font-family:Segoe UI,Arial,sans-serif;font-size:15px;line-height:1.6;color:#102033;max-width:560px">' +
       '<p>' + esc_(hi) + '</p>' +
-      '<p>Cảm ơn anh/chị đã đăng ký nhận tài liệu tại aihr.com.vn. Bộ tài liệu AI HR (PDF, 12 trang) gồm:</p>' +
-      '<ul><li>Bản đồ ứng dụng AI cho 7 mảng nhân sự</li><li>50 prompt dùng ngay cho công việc HR</li>' +
-      '<li>Checklist đánh giá mức độ sẵn sàng</li><li>4 mẫu prompt chi tiết: JD, KPI, phỏng vấn, đào tạo</li></ul>' +
+      '<p>Cảm ơn anh/chị đã đăng ký nhận tài liệu tại aihr.com.vn. Tài liệu <b>Bản đồ AI Agent cho Phòng Nhân sự</b> (PDF) gồm:</p>' +
+      '<ul><li>Bản đồ 6 AI Agent cho Phòng Nhân sự</li><li>Mẫu thiết kế Agent kèm ví dụ hoàn chỉnh</li>' +
+      '<li>Kế hoạch thử nghiệm 30 ngày, quy tắc quản trị dữ liệu, checklist sẵn sàng</li><li>Phụ lục: 50 prompt và 4 mẫu chi tiết</li></ul>' +
       '<p style="margin:24px 0"><a href="' + GUIDE_URL + '" style="background:#0b6fd6;color:#fff;text-decoration:none;' +
-      'padding:12px 22px;border-radius:999px;font-weight:600">Tải bộ tài liệu (PDF)</a></p>' +
+      'padding:12px 22px;border-radius:999px;font-weight:600">Tải tài liệu (PDF)</a></p>' +
       '<p>Cần trao đổi thêm, anh/chị trả lời email này hoặc nhắn <a href="' + ZALO_URL + '">Zalo 098 342 3822</a>.</p>' +
       '<p>Ngô Phú Mạnh<br>AIHR – Human Capital Intelligence<br><a href="https://aihr.com.vn">aihr.com.vn</a></p></div>'
   });

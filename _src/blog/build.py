@@ -70,8 +70,8 @@ FOOT = """<footer class="bf"><div class="bw">
 """
 
 CTA = """<aside class="cta">
-<h2>Nhận bộ tài liệu AI HR miễn phí</h2>
-<p>Bản đồ ứng dụng AI cho 7 mảng nhân sự, 50 prompt dùng ngay, checklist mức độ sẵn sàng và 4 mẫu prompt chi tiết cho JD, KPI, phỏng vấn, đào tạo (PDF, 12 trang).</p>
+<h2>Nhận “Bản đồ AI Agent cho Phòng Nhân sự”</h2>
+<p>Bản đồ 6 AI Agent HR, mẫu thiết kế Agent kèm ví dụ, kế hoạch thử nghiệm 30 ngày, quy tắc quản trị dữ liệu và checklist sẵn sàng; phụ lục 50 prompt và 4 mẫu chi tiết (PDF miễn phí, 16 trang).</p>
 <p class="cta-btns"><a class="bbtn" href="/#tai-nguyen">Nhận tài liệu miễn phí</a><a class="bbtn ghost" href="https://zalo.me/0983423822" target="_blank" rel="noopener">Trao đổi qua Zalo</a></p>
 </aside>
 """
