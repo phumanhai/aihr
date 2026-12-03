@@ -20,7 +20,7 @@ Landing page AIHR – Human Capital Intelligence. HTML/CSS/JS thuần, chạy tr
     |-- aihr-hero-tuyen-dung-mini.webp, aihr-hero-tro-ly-tri-thuc-mini.webp
     |-- ai-tuyen-dung.webp, ai-dao-tao.webp, ai-kpi-nang-luc.webp,
     |   ai-cb-chinh-sach.webp, ai-truyen-thong-noi-bo.webp, dashboard-ai-hr.webp
-    |-- expert-aihr-playbook-v2.webp
+    |-- expert-ngo-phu-manh.webp       ảnh chuyên gia (mục Chuyên gia)
     |-- zalo-qr-0983423822.png     (giữ PNG để mã QR luôn quét được)
     |-- og-image.jpg               ảnh hiện khi chia sẻ link Facebook/Zalo (1200x630)
     `-- icon-512.png
