@@ -440,6 +440,9 @@
     }
     @media(min-width:1001px){.hero-inner{grid-template-columns:1fr 1fr;gap:44px}.hero-title{font-size:clamp(32px,2.85vw,41px)}.hero-title span{white-space:nowrap}}
     .hero-diagram{margin:0;border-radius:22px;overflow:hidden;border:1px solid rgba(183,244,255,.18);box-shadow:0 34px 90px rgba(0,0,0,.30);background:#061a35}.hero-diagram img{display:block;width:100%;height:auto}
+    /* Nút Zalo nổi ngay dưới nút điện thoại, hiện cả trên điện thoại */
+    .zalo-float{opacity:1;pointer-events:auto;transform:none}
+    @media(max-width:640px){.zalo-float{display:block;right:14px;bottom:72px}.zalo-toggle{width:52px;height:52px;border-radius:50%;font-size:14px}.phone-fab{bottom:136px}}
   </style>
 <script src="/assets/analytics.js" defer></script>
 </head>
@@ -500,7 +503,7 @@
   <script>
     const header=document.getElementById('header'),sticky=document.getElementById('sticky'),zaloFloat=document.getElementById('zaloFloat'),zaloToggle=document.getElementById('zaloToggle'),menu=document.getElementById('menu'),toggle=document.getElementById('toggle');
     window.addEventListener('scroll',()=>{header.classList.toggle('scrolled',scrollY>20);sticky.classList.toggle('show',scrollY>520);zaloFloat.classList.toggle('show',scrollY>520)},{passive:true});
-    zaloToggle.addEventListener('click',()=>zaloFloat.classList.toggle('open'));
+    zaloToggle.addEventListener('click',()=>{if(matchMedia('(max-width:640px)').matches){window.open('https://zalo.me/0983423822','_blank','noopener');return}zaloFloat.classList.toggle('open')});
     const setMenu=o=>{menu.classList.toggle('open',o);toggle.setAttribute('aria-expanded',String(o));toggle.setAttribute('aria-label',o?'Đóng menu':'Mở menu')};toggle.addEventListener('click',()=>setMenu(!menu.classList.contains('open'))); menu.addEventListener('click',e=>{if(e.target.tagName==='A')setMenu(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){setMenu(false);toggle.focus()}});
     const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
     const metricObs=new IntersectionObserver(es=>es.forEach(entry=>{if(!entry.isIntersecting)return;const el=entry.target,target=Number(el.dataset.count||0),suffix=el.dataset.suffix||'',format=el.dataset.format,start=performance.now(),duration=matchMedia('(prefers-reduced-motion: reduce)').matches?1:1100;function frame(now){const t=Math.min((now-start)/duration,1),ease=1-Math.pow(1-t,3),value=Math.round(target*ease);el.textContent=format==='day'?`${value}/7`:`${value}${suffix}`;if(t<1)requestAnimationFrame(frame);else el.closest('.stat')?.classList.add('counted')}requestAnimationFrame(frame);metricObs.unobserve(el)}),{threshold:.45});document.querySelectorAll('[data-count]').forEach(el=>metricObs.observe(el));
