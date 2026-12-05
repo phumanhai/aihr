@@ -18,6 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 POSTS = pathlib.Path(__file__).resolve().parent / "posts"
 SITE = "https://aihr.com.vn"
 ORDER = [
+    "ai-agent-la-gi",
     "lo-trinh-ai-hr-cho-sme",
     "ung-dung-ai-trong-tuyen-dung",
     "chatgpt-cho-nguoi-lam-nhan-su",
@@ -166,7 +167,7 @@ def build_index(posts):
 
 
 def build_sitemap(posts):
-    urls = [(f"{SITE}/", "2026-12-03"), (f"{SITE}/blog/", max(p["date"] for p in posts))]
+    urls = [(f"{SITE}/", "2026-12-05"), (f"{SITE}/blog/", max(p["date"] for p in posts))]
     urls += [(p["url"], p.get("updated", p["date"])) for p in posts]
     urls.append((f"{SITE}/chinh-sach-bao-mat.html", "2026-12-03"))
     body = "".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls)
