@@ -56,14 +56,14 @@ HEAD = """<!DOCTYPE html>
 <a class="skip" href="#noi-dung">Bỏ qua menu</a>
 <header class="bh"><div class="bw bh-in">
 <a class="bh-logo" href="/"><img src="/assets/logo-aihr-transparent-clean.webp" alt="AIHR – về trang chủ" width="360" height="132"/></a>
-<nav class="bh-nav" aria-label="Điều hướng chính"><a href="/">Trang chủ</a><a href="/blog/"{blog_current}>Blog</a><a href="/#tai-nguyen">Tài liệu miễn phí</a></nav>
+<nav class="bh-nav" aria-label="Điều hướng chính"><a href="/">Trang chủ</a><a href="/blog/"{blog_current}>Kiến thức AIHR</a><a href="/#tai-nguyen">Tài liệu miễn phí</a></nav>
 <a class="bbtn" href="https://zalo.me/0983423822" target="_blank" rel="noopener">Tư vấn Zalo</a>
 </div></header>
 """
 
 FOOT = """<footer class="bf"><div class="bw">
 <p><strong>AIHR – Human Capital Intelligence</strong> · Đào tạo, tư vấn nghiệp vụ và đồng hành ứng dụng AI HR cho doanh nghiệp SME.</p>
-<p><a href="/">Trang chủ</a> · <a href="/blog/">Blog</a> · <a href="/#hoi-dap">Câu hỏi thường gặp</a> · <a href="/chinh-sach-bao-mat.html">Chính sách bảo mật</a> · Zalo <a href="https://zalo.me/0983423822" target="_blank" rel="noopener">098 342 3822</a></p>
+<p><a href="/">Trang chủ</a> · <a href="/blog/">Kiến thức AIHR</a> · <a href="/#hoi-dap">Câu hỏi thường gặp</a> · <a href="/chinh-sach-bao-mat.html">Chính sách bảo mật</a> · Zalo <a href="https://zalo.me/0983423822" target="_blank" rel="noopener">098 342 3822</a></p>
 <p>© 2026 AIHR.com.vn</p>
 </div></footer>
 </body>
@@ -115,7 +115,7 @@ def build_post(p, others):
          "inLanguage": "vi", "mainEntityOfPage": p["url"], "wordCount": p["words"], "author": AUTHOR, "publisher": ORG},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": f"{SITE}/"},
-            {"@type": "ListItem", "position": 2, "name": "Blog", "item": f"{SITE}/blog/"},
+            {"@type": "ListItem", "position": 2, "name": "Kiến thức AIHR", "item": f"{SITE}/blog/"},
             {"@type": "ListItem", "position": 3, "name": p["title"], "item": p["url"]}]}]}
     out = HEAD.format(title=e(p["title"]) + " | AIHR", desc=e(p["description"]), url=p["url"], og_type="article",
                       og_title=e(p["title"]), SITE=SITE, ld=ld_json(ld), blog_current="")
@@ -123,7 +123,7 @@ def build_post(p, others):
     related = "".join(
         f'<li><a href="/blog/{o["slug"]}/">{e(o["title"])}</a></li>' for o in others)
     out += f"""<main id="noi-dung" class="bw post">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Trang chủ</a> › <a href="/blog/">Blog</a></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Trang chủ</a> › <a href="/blog/">Kiến thức AIHR</a></nav>
 <article>
 <header class="post-head">
 <h1>{e(p["title"])}</h1>
@@ -147,16 +147,16 @@ def build_post(p, others):
 def build_index(posts):
     e = html.escape
     url = f"{SITE}/blog/"
-    desc = "Hướng dẫn thực tế về ứng dụng AI trong quản trị nhân sự cho doanh nghiệp SME: tuyển dụng, KPI, chính sách, ChatGPT cho HR và lộ trình triển khai AI HR."
-    ld = {"@context": "https://schema.org", "@type": "Blog", "@id": url + "#blog", "name": "Blog AI HR – AIHR", "url": url,
+    desc = "Kiến thức AIHR: bài viết thực tế về ứng dụng AI và AI Agent trong quản trị nhân sự: AI Agent, tuyển dụng, KPI, chính sách, ChatGPT cho HR và lộ trình AI HR cho doanh nghiệp."
+    ld = {"@context": "https://schema.org", "@type": "Blog", "@id": url + "#blog", "name": "Kiến thức AIHR", "url": url,
           "description": desc, "inLanguage": "vi", "publisher": ORG,
           "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": p["url"], "datePublished": p["date"]} for p in posts]}
-    out = HEAD.format(title="Blog AI HR – Ứng dụng AI cho Phòng Nhân sự SME | AIHR", desc=e(desc), url=url, og_type="website",
-                      og_title="Blog AI HR – AIHR", SITE=SITE, ld=ld_json(ld), blog_current=' aria-current="page"')
+    out = HEAD.format(title="Kiến thức AIHR – Phòng Nhân sự cùng AI Agent | AIHR", desc=e(desc), url=url, og_type="website",
+                      og_title="Kiến thức AIHR", SITE=SITE, ld=ld_json(ld), blog_current=' aria-current="page"')
     cards = "".join(f"""<article class="card"><a href="/blog/{p["slug"]}/"><img src="/{p["image"]}" alt="" width="1672" height="941" loading="lazy"/>
 <h2>{e(p["title"])}</h2></a><p>{e(p["description"])}</p><p class="post-meta"><time datetime="{p["date"]}">{vn_date(p["date"])}</time> · {p["minutes"]} phút đọc</p></article>""" for p in posts)
     out += f"""<main id="noi-dung" class="bw">
-<header class="blog-head"><p class="eyebrow">Blog AIHR</p><h1>Ứng dụng AI cho Phòng Nhân sự</h1>
+<header class="blog-head"><p class="eyebrow">Kiến thức AIHR</p><h1>Kiến thức nền tảng cho Phòng Nhân sự AI Agent</h1>
 <p>Hướng dẫn thực tế, viết cho HR Manager, chuyên viên nhân sự và chủ doanh nghiệp SME muốn đưa AI vào công việc nhân sự một cách an toàn, có kiểm soát.</p></header>
 <div class="cards">{cards}</div>
 {CTA}</main>
