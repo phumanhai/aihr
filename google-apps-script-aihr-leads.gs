@@ -113,7 +113,7 @@ function sendGuide_(email, name) {
       '<div style="font-family:Segoe UI,Arial,sans-serif;font-size:15px;line-height:1.6;color:#102033;max-width:560px">' +
       '<p>' + esc_(hi) + '</p>' +
       '<p>Cảm ơn anh/chị đã đăng ký nhận tài liệu tại aihr.com.vn. Tài liệu <b>Bản đồ AI Agent cho Phòng Nhân sự</b> (PDF) gồm:</p>' +
-      '<ul><li>Bản đồ 6 AI Agent cho Phòng Nhân sự</li><li>Mẫu thiết kế Agent kèm ví dụ hoàn chỉnh</li>' +
+      '<ul><li>Mô hình Phòng Nhân sự AI Agent và 6 Agent chuyên môn</li><li>Mẫu thiết kế Agent kèm ví dụ hoàn chỉnh</li>' +
       '<li>Lộ trình 6 tuần xây Phòng Nhân sự AI Agent, quy tắc quản trị dữ liệu, checklist sẵn sàng</li><li>Phụ lục: 50 prompt và 4 mẫu chi tiết</li></ul>' +
       '<p style="margin:24px 0"><a href="' + GUIDE_URL + '" style="background:#0b6fd6;color:#fff;text-decoration:none;' +
       'padding:12px 22px;border-radius:999px;font-weight:600">Tải tài liệu (PDF)</a></p>' +
