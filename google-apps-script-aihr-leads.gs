@@ -105,7 +105,7 @@ function sendGuide_(email, name) {
     body: hi + '\n\n' +
       'Cảm ơn anh/chị đã đăng ký nhận tài liệu tại aihr.com.vn.\n\n' +
       'Tải tài liệu Bản đồ AI Agent cho Phòng Nhân sự (PDF): ' + GUIDE_URL + '\n\n' +
-      'Tài liệu gồm: bản đồ 6 AI Agent HR, mẫu thiết kế Agent kèm ví dụ, kế hoạch thử nghiệm 30 ngày, ' +
+      'Tài liệu gồm: mô hình Phòng Nhân sự AI Agent, 6 Agent chuyên môn, mẫu thiết kế Agent kèm ví dụ, lộ trình 6 tuần, ' +
       'quy tắc quản trị dữ liệu, checklist sẵn sàng; phụ lục 50 prompt và 4 mẫu chi tiết.\n\n' +
       'Cần trao đổi thêm, anh/chị trả lời email này hoặc nhắn Zalo 098 342 3822: ' + ZALO_URL + '\n\n' +
       'Ngô Phú Mạnh\nAIHR – Human Capital Intelligence\nhttps://aihr.com.vn',
@@ -114,7 +114,7 @@ function sendGuide_(email, name) {
       '<p>' + esc_(hi) + '</p>' +
       '<p>Cảm ơn anh/chị đã đăng ký nhận tài liệu tại aihr.com.vn. Tài liệu <b>Bản đồ AI Agent cho Phòng Nhân sự</b> (PDF) gồm:</p>' +
       '<ul><li>Bản đồ 6 AI Agent cho Phòng Nhân sự</li><li>Mẫu thiết kế Agent kèm ví dụ hoàn chỉnh</li>' +
-      '<li>Kế hoạch thử nghiệm 30 ngày, quy tắc quản trị dữ liệu, checklist sẵn sàng</li><li>Phụ lục: 50 prompt và 4 mẫu chi tiết</li></ul>' +
+      '<li>Lộ trình 6 tuần xây Phòng Nhân sự AI Agent, quy tắc quản trị dữ liệu, checklist sẵn sàng</li><li>Phụ lục: 50 prompt và 4 mẫu chi tiết</li></ul>' +
       '<p style="margin:24px 0"><a href="' + GUIDE_URL + '" style="background:#0b6fd6;color:#fff;text-decoration:none;' +
       'padding:12px 22px;border-radius:999px;font-weight:600">Tải tài liệu (PDF)</a></p>' +
       '<p>Cần trao đổi thêm, anh/chị trả lời email này hoặc nhắn <a href="' + ZALO_URL + '">Zalo 098 342 3822</a>.</p>' +

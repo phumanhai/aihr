@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Bản đồ AI Agent cho Phòng Nhân sự SME – AIHR</title>
+<title>Bản đồ AI Agent cho Phòng Nhân sự – AIHR</title>
 <style>
   @page { size: A4; margin: 16mm 15mm 18mm; }
   :root { --navy:#061a35; --blue:#0b6fd6; --cyan:#16c7e8; --ink:#102033; --muted:#5b677a; --line:#dbe6f0; --soft:#f2f7fb; }
@@ -74,6 +74,14 @@
   .tight h3 { margin-top: 8px; font-size: 12pt; } .tight table { margin: 4px 0 6px; font-size: 9.3pt; } .tight .intro { margin-bottom: 6px; }
   .appendix-kicker { color: var(--muted); }
   .end-courses{margin:0 0 10px;padding-left:18px}.end-courses li{margin-bottom:5px}
+  .cover .pillars { margin: 8mm 0 0; display: flex; gap: 14px; flex-wrap: wrap; font-weight: 700; color: #ffd27a; font-size: 11pt; }
+  .cover .pillars span:not(:last-child)::after { content: "·"; margin-left: 14px; color: rgba(255,255,255,.5); }
+  .cover ul { margin-top: 12mm; }
+  .model-img { display: block; width: 100%; max-height: 128mm; object-fit: contain; border-radius: 8px; margin: 4px 0 10px; }
+  .layers td:first-child { width: 26%; }
+  .agents { gap: 7px; } .agent { font-size: 8.55pt; line-height: 1.38; padding: 6px 10px; } .agent h3 { font-size: 10.8pt; margin-bottom: 4px; } .agent dl { row-gap: 2px; }
+  ol.prompts li { padding: 4px 0 4px 34px; font-size: 9.7pt; line-height: 1.45; }
+  ol.prompts li::before { top: 4px; }
 </style>
 </head>
 <body>
@@ -82,13 +90,14 @@
 <section class="page cover">
   <div class="logo"><img src="../assets/logo-aihr-transparent-clean.webp" alt="AIHR"></div>
   <div class="kicker">Tài liệu miễn phí · Phiên bản 12/2026</div>
-  <h1>Bản đồ <span>AI Agent</span><br>cho Phòng Nhân sự SME</h1>
-  <p class="lead">Giao việc lặp lại cho AI Agent đúng cách: chọn việc nào, thiết kế Agent ra sao, ai duyệt ở đâu, đo hiệu quả thế nào và giữ an toàn dữ liệu nhân sự.</p>
+  <h1>Bản đồ <span>AI Agent</span><br>cho Phòng Nhân sự</h1>
+  <p class="lead">Xây dựng Phòng Nhân sự cùng đội ngũ AI Agent: mô hình cả phòng, 6 Agent chuyên môn, cách thiết kế từng Agent, lộ trình 6 tuần và quy tắc giữ an toàn dữ liệu nhân sự.</p>
+  <p class="pillars"><span>Con người dẫn dắt</span><span>AI Agent thực thi</span><span>Dữ liệu được kiểm soát</span></p>
   <ul>
     <li><b>01</b>AI Agent là gì, khác chatbot ở đâu</li>
-    <li><b>02</b>Bản đồ 6 AI Agent cho Phòng Nhân sự</li>
-    <li><b>03</b>Mẫu thiết kế Agent đầu tiên, kèm ví dụ hoàn chỉnh</li>
-    <li><b>04</b>Kế hoạch thử nghiệm 30 ngày</li>
+    <li><b>02</b>Mô hình Phòng Nhân sự AI Agent và 6 Agent chuyên môn</li>
+    <li><b>03</b>Mẫu thiết kế Agent, kèm ví dụ hoàn chỉnh</li>
+    <li><b>04</b>Lộ trình 6 tuần xây Phòng Nhân sự AI Agent</li>
     <li><b>05</b>Quy tắc quản trị Agent và dữ liệu cá nhân</li>
     <li><b>06</b>Checklist sẵn sàng · Phụ lục: 50 prompt và 4 mẫu chi tiết</li>
   </ul>
@@ -104,9 +113,9 @@
   <table>
     <tr><th>Phần</th><th>Dùng để làm gì</th><th>Thời gian</th></tr>
     <tr><td>01. AI Agent là gì</td><td>Hiểu Agent khác chatbot thế nào và ba cấp độ dùng Agent.</td><td>10 phút</td></tr>
-    <tr><td>02. Bản đồ 6 Agent</td><td>Chọn 1 Agent nên làm trước, dựa trên mức độ lặp lại và rủi ro.</td><td>15 phút</td></tr>
+    <tr><td>02. Mô hình và 6 Agent</td><td>Hiểu mô hình cả phòng: người duyệt, Agent điều phối, 6 Agent chuyên môn, hạ tầng dùng chung và quản trị. Xếp thứ tự triển khai.</td><td>20 phút</td></tr>
     <tr><td>03. Thiết kế Agent</td><td>Điền bản mô tả Agent theo mẫu, dùng chỉ dẫn mẫu để dựng thử.</td><td>1–2 giờ</td></tr>
-    <tr><td>04. Kế hoạch 30 ngày</td><td>Chạy thử có giám sát, đo trước và sau, quyết định có nhân rộng không.</td><td>4 tuần</td></tr>
+    <tr><td>04. Lộ trình 6 tuần</td><td>Agent đầu tiên chạy thật từ tuần 2, mở rộng song song, hoàn thiện cả đội ngũ Agent ở tuần 6; đo trước và sau.</td><td>6 tuần</td></tr>
     <tr><td>05. Quản trị</td><td>Đặt quy tắc dữ liệu, quyền truy cập, điểm duyệt trước khi dùng thật.</td><td>30 phút</td></tr>
     <tr><td>06. Checklist</td><td>Tự chấm điểm mức độ sẵn sàng của doanh nghiệp.</td><td>15 phút</td></tr>
     <tr><td>Phụ lục A, B</td><td>50 prompt và 4 mẫu chi tiết: dùng ngay, hoặc làm nguyên liệu viết chỉ dẫn cho Agent.</td><td>Khi cần</td></tr>
@@ -114,7 +123,7 @@
 
   <h3>Ba nguyên tắc xuyên suốt</h3>
   <div class="note"><b>1. Agent làm – người duyệt.</b> Agent soạn, tổng hợp, đề xuất. Quyết định về con người (tuyển, thưởng, đánh giá, kỷ luật) luôn do người có thẩm quyền xem xét và chịu trách nhiệm.</div>
-  <div class="note"><b>2. Bắt đầu nhỏ, đo được.</b> Một Agent, một việc, một nhóm người dùng. Ghi lại thời gian và chất lượng trước khi làm để so sánh.</div>
+  <div class="note"><b>2. Nhanh nhưng có kiểm soát.</b> Agent đầu tiên chạy thật từ tuần thứ 2, các Agent tiếp theo triển khai song song. Mỗi Agent có người phụ trách, điểm duyệt và số đo trước – sau.</div>
   <div class="warn"><b>3. Dữ liệu nhân sự là dữ liệu cá nhân.</b> Agent chỉ được truy cập dữ liệu cần cho nhiệm vụ. Không đưa thông tin định danh hoặc nhạy cảm (lương, CCCD, số tài khoản, sức khỏe, kỷ luật của một người cụ thể) vào công cụ AI công cộng; ưu tiên nền tảng AI doanh nghiệp đã được công ty phê duyệt. Tuân thủ Luật Bảo vệ dữ liệu cá nhân 2025 (số 91/2025/QH15, hiệu lực từ 01/01/2026) và Nghị định 356/2025/NĐ-CP.</div>
 </section>
 
@@ -156,42 +165,57 @@
 <!-- ================= 02 MAP ================= -->
 <section class="page">
   <div class="sec-kicker">Phần 02</div>
-  <h2>Bản đồ 6 AI Agent cho Phòng Nhân sự</h2>
-  <p class="intro">Mỗi thẻ là một Agent có thể bắt đầu ở cấp 1 rồi nâng dần. <b>Gợi ý cho SME mới bắt đầu:</b> chọn Agent Đào tạo &amp; Onboarding, Truyền thông nội bộ hoặc Báo cáo trước vì rủi ro thấp; Agent Tuyển dụng và KPI làm sau khi đã có quy trình duyệt.</p>
+  <h2>Mô hình Phòng Nhân sự AI Agent</h2>
+  <p class="intro">Một Phòng Nhân sự AI Agent không phải vài công cụ rời rạc, mà là một đội ngũ có phân vai rõ: con người dẫn dắt, AI Agent thực thi, dữ liệu được kiểm soát.</p>
+  <img class="model-img" src="../assets/aihr-phong-nhan-su-tich-hop-ai.webp" alt="Sơ đồ Phòng Nhân sự tích hợp AI">
+  <table class="layers">
+    <tr><th>Tầng</th><th>Vai trò</th></tr>
+    <tr><td>Đội ngũ quản trị nhân sự</td><td>Định hướng, giao việc, phê duyệt và quyết định. Chịu trách nhiệm cuối cùng với mọi quyết định về con người.</td></tr>
+    <tr><td>AI HR Coordinator</td><td>Agent điều phối: nhận yêu cầu, phân công cho Agent chuyên môn, giám sát tiến độ, tổng hợp kết quả gửi người duyệt.</td></tr>
+    <tr><td>6 Agent chuyên môn</td><td>Mỗi Agent phụ trách một mảng nghiệp vụ (trang sau), có người phụ trách và điểm duyệt riêng.</td></tr>
+    <tr><td>Hạ tầng dùng chung</td><td>Kho tri thức (chính sách, JD, quy trình bản mới nhất), dữ liệu nhân sự đã phân quyền, AI Skill (bộ chỉ dẫn chuẩn dùng lại), workflow nối các công cụ.</td></tr>
+    <tr><td>Quản trị và kiểm soát AI</td><td>Phân quyền, bảo mật, kiểm soát (điểm duyệt, nhật ký) và đo hiệu quả. Chi tiết ở Phần 05.</td></tr>
+  </table>
+</section>
+
+<section class="page">
+  <div class="sec-kicker">Phần 02 (tiếp)</div>
+  <h2>6 Agent chuyên môn của Phòng Nhân sự</h2>
+  <p class="intro">Mỗi Agent nhận việc từ Agent điều phối, bắt đầu ở cấp 1 rồi nâng dần, và đều có người duyệt. <b>Thứ tự gợi ý:</b> làm trước Agent Đào tạo &amp; Phát triển, Phát triển tổ chức hoặc Báo cáo quản trị vì rủi ro thấp; Agent Tuyển dụng, Hiệu suất và C&amp;B làm khi điểm duyệt đã rõ.</p>
   <div class="agents">
     <div class="agent"><h3>1. Agent Tuyển dụng</h3><dl>
-      <dt>Việc giao</dt><dd>Đọc CV theo bộ tiêu chí, chấm Đạt/Chưa đạt/Chưa rõ kèm trích dẫn, soạn câu hỏi phỏng vấn, email mời và cảm ơn.</dd>
+      <dt>Việc giao</dt><dd>Hỗ trợ hoạch định nhu cầu tuyển, viết JD, đọc CV theo bộ tiêu chí (Đạt/Chưa đạt/Chưa rõ kèm trích dẫn), soạn câu hỏi phỏng vấn, email mời và cảm ơn.</dd>
       <dt>Công cụ</dt><dd>Form/email nhận CV, bảng tính ứng viên, tài liệu JD.</dd>
       <dt>Người duyệt</dt><dd>HR duyệt shortlist. Agent không tự loại hay nhận ứng viên.</dd>
       <dt>Đo</dt><dd>Thời gian sàng lọc mỗi vị trí; tỷ lệ shortlist được quản lý chấp nhận.</dd>
       <dt>Rủi ro</dt><dd>Thiên lệch, bỏ sót CV trình bày lạ → rà hồ sơ bị xếp thấp định kỳ.</dd></dl></div>
-    <div class="agent"><h3>2. Agent Đào tạo &amp; Onboarding</h3><dl>
-      <dt>Việc giao</dt><dd>Lập lộ trình 30 ngày theo vị trí, nhắc việc tuần đầu, tạo bài học ngắn và câu hỏi kiểm tra từ tài liệu nội bộ.</dd>
-      <dt>Công cụ</dt><dd>Danh sách nhân viên mới, lịch, email/chat nội bộ, kho tài liệu.</dd>
-      <dt>Người duyệt</dt><dd>HR duyệt lộ trình và nội dung bài học.</dd>
-      <dt>Đo</dt><dd>Tỷ lệ hoàn thành hội nhập đúng hạn; số câu hỏi lặp lại của nhân viên mới.</dd>
+    <div class="agent"><h3>2. Agent Đào tạo &amp; Phát triển</h3><dl>
+      <dt>Việc giao</dt><dd>Lập lộ trình hội nhập 30 ngày theo vị trí, tạo học liệu và câu hỏi kiểm tra từ tài liệu nội bộ, gợi ý kế hoạch phát triển cho nhân sự tiềm năng.</dd>
+      <dt>Công cụ</dt><dd>Danh sách nhân viên, lịch, kho tài liệu, kết quả đánh giá năng lực.</dd>
+      <dt>Người duyệt</dt><dd>HR duyệt lộ trình, học liệu; quản lý trực tiếp duyệt kế hoạch phát triển.</dd>
+      <dt>Đo</dt><dd>Tỷ lệ hoàn thành hội nhập đúng hạn; thời gian soạn một học liệu.</dd>
       <dt>Rủi ro</dt><dd>Tài liệu cũ → gắn ngày cập nhật cho từng tài liệu.</dd></dl></div>
-    <div class="agent"><h3>3. Agent KPI &amp; Hiệu suất</h3><dl>
-      <dt>Việc giao</dt><dd>Phân rã mục tiêu thành KPI vị trí, rà SMART, nhắc cập nhật kết quả, tổng hợp phiếu đánh giá.</dd>
-      <dt>Công cụ</dt><dd>Bảng mục tiêu, bảng KPI, form cập nhật kết quả.</dd>
+    <div class="agent"><h3>3. Agent Hiệu suất &amp; Năng lực</h3><dl>
+      <dt>Việc giao</dt><dd>Phân rã mục tiêu theo BSC/OKR thành KPI vị trí, rà SMART, xây khung năng lực, nhắc cập nhật kết quả, tổng hợp phiếu đánh giá.</dd>
+      <dt>Công cụ</dt><dd>Bảng mục tiêu, bảng KPI, từ điển năng lực, form cập nhật kết quả.</dd>
       <dt>Người duyệt</dt><dd>Quản lý trực tiếp chốt mục tiêu và điểm.</dd>
       <dt>Đo</dt><dd>Tỷ lệ cập nhật đúng hạn; thời gian tổng hợp cuối kỳ.</dd>
       <dt>Rủi ro</dt><dd>Đánh giá cá nhân là dữ liệu nhạy cảm → chỉ chạy trên nền tảng đã duyệt.</dd></dl></div>
-    <div class="agent"><h3>4. Agent Chính sách &amp; C&amp;B</h3><dl>
-      <dt>Việc giao</dt><dd>Trả lời nhân viên từ kho chính sách đã duyệt, kèm tên văn bản; câu khó hoặc nhạy cảm chuyển cho HR.</dd>
-      <dt>Công cụ</dt><dd>Kho chính sách, nội quy, FAQ; kênh chat nội bộ.</dd>
-      <dt>Người duyệt</dt><dd>HR duyệt kho tài liệu, xem câu bị chuyển tiếp hằng tuần.</dd>
-      <dt>Đo</dt><dd>Số câu hỏi HR phải tự trả lời mỗi tuần; tỷ lệ câu trả lời đúng khi kiểm tra mẫu.</dd>
-      <dt>Rủi ro</dt><dd>Trả lời sai chính sách → bắt buộc dẫn nguồn, không có nguồn thì không trả lời.</dd></dl></div>
-    <div class="agent"><h3>5. Agent Truyền thông nội bộ</h3><dl>
-      <dt>Việc giao</dt><dd>Soạn thông báo, bản tin, khảo sát theo lịch; tổng hợp phản hồi khảo sát.</dd>
-      <dt>Công cụ</dt><dd>Lịch nội dung, form khảo sát, email/chat nội bộ.</dd>
-      <dt>Người duyệt</dt><dd>HR duyệt mọi nội dung trước khi phát hành.</dd>
-      <dt>Đo</dt><dd>Thời gian soạn mỗi bản tin; tỷ lệ phản hồi khảo sát.</dd>
-      <dt>Rủi ro</dt><dd>Sai giọng văn, sai thông tin → có mẫu giọng văn và danh sách dữ kiện được dùng.</dd></dl></div>
-    <div class="agent"><h3>6. Agent Báo cáo nhân sự</h3><dl>
-      <dt>Việc giao</dt><dd>Gom số liệu tuyển dụng, nghỉ việc, đào tạo từ bảng tính; viết báo cáo tuần/tháng; cảnh báo chỉ số bất thường.</dd>
-      <dt>Công cụ</dt><dd>Bảng tính nhân sự (quyền chỉ đọc), mẫu báo cáo.</dd>
+    <div class="agent"><h3>4. Agent C&amp;B &amp; Vận hành HR</h3><dl>
+      <dt>Việc giao</dt><dd>Trả lời nhân viên từ kho chính sách đã duyệt (kèm tên văn bản), hỗ trợ rà soát lương 3P, phúc lợi bằng dữ liệu ẩn danh, nhắc hạn hợp đồng, hồ sơ.</dd>
+      <dt>Công cụ</dt><dd>Kho chính sách, nội quy, FAQ; bảng hồ sơ nhân sự (chỉ đọc); kênh chat nội bộ.</dd>
+      <dt>Người duyệt</dt><dd>HR duyệt kho tài liệu và mọi đề xuất lương, phúc lợi; nội dung lương, thuế, BHXH cần người có thẩm quyền kiểm tra.</dd>
+      <dt>Đo</dt><dd>Số câu hỏi HR phải tự trả lời mỗi tuần; số hồ sơ, hợp đồng trễ hạn.</dd>
+      <dt>Rủi ro</dt><dd>Trả lời sai, lộ dữ liệu lương → bắt buộc dẫn nguồn; không đưa lương cá nhân vào công cụ công cộng.</dd></dl></div>
+    <div class="agent"><h3>5. Agent Phát triển tổ chức</h3><dl>
+      <dt>Việc giao</dt><dd>Hỗ trợ rà soát cơ cấu, chuẩn hóa quy trình; soạn thông báo, bản tin, khảo sát văn hóa và tổng hợp phản hồi.</dd>
+      <dt>Công cụ</dt><dd>Sơ đồ tổ chức, bộ quy trình, lịch nội dung, form khảo sát, email/chat nội bộ.</dd>
+      <dt>Người duyệt</dt><dd>Lãnh đạo, HRM duyệt đề xuất cơ cấu, quy trình; HR duyệt nội dung trước khi phát hành.</dd>
+      <dt>Đo</dt><dd>Thời gian chuẩn hóa một quy trình hoặc soạn một bản tin; tỷ lệ phản hồi khảo sát.</dd>
+      <dt>Rủi ro</dt><dd>Thiếu bối cảnh, sai giọng văn → Agent chỉ đề xuất phương án; có mẫu giọng văn và dữ kiện được dùng.</dd></dl></div>
+    <div class="agent"><h3>6. Agent Báo cáo quản trị</h3><dl>
+      <dt>Việc giao</dt><dd>Gom số liệu tuyển dụng, nghỉ việc, đào tạo, chi phí; cập nhật dashboard; viết báo cáo tuần/tháng; cảnh báo chỉ số bất thường, gợi ý nội dung tham mưu.</dd>
+      <dt>Công cụ</dt><dd>Bảng tính nhân sự (quyền chỉ đọc), dashboard, mẫu báo cáo.</dd>
       <dt>Người duyệt</dt><dd>HRM kiểm tra số liệu trước khi gửi lãnh đạo.</dd>
       <dt>Đo</dt><dd>Thời gian làm báo cáo; số lỗi số liệu phát hiện khi duyệt.</dd>
       <dt>Rủi ro</dt><dd>Diễn giải sai số liệu → yêu cầu ghi rõ công thức và nguồn mỗi con số.</dd></dl></div>
@@ -262,26 +286,26 @@ Cuối mỗi lần chạy, liệt kê CV bạn không chắc chắn để HR đ�
 <!-- ================= 04 PLAN ================= -->
 <section class="page">
   <div class="sec-kicker">Phần 04</div>
-  <h2>Kế hoạch thử nghiệm 30 ngày</h2>
-  <p class="intro">Mục tiêu của 30 ngày đầu không phải là tự động hóa toàn bộ, mà là có bằng chứng: Agent tiết kiệm được bao nhiêu thời gian, sai ở đâu, có nên nhân rộng không.</p>
+  <h2>Lộ trình 6 tuần xây Phòng Nhân sự AI Agent</h2>
+  <p class="intro">Không cần chờ: Agent đầu tiên chạy thật từ tuần thứ 2, các Agent tiếp theo triển khai song song. Mỗi tuần đều có kết quả dùng được và số đo để so sánh.</p>
   <table>
-    <tr><th>Tuần</th><th>Việc cần làm</th><th>Kết quả cuối tuần</th></tr>
-    <tr><td>Tuần 1 · Chuẩn bị</td><td>Chọn 1 Agent trong Phần 02. Đo hiện trạng: thời gian, khối lượng, lỗi thường gặp. Gom tài liệu, kiểm tra bản mới nhất. Viết Bản mô tả Agent.</td><td>Bản mô tả Agent được trưởng phòng duyệt; số liệu hiện trạng.</td></tr>
-    <tr><td>Tuần 2 · Dựng thử</td><td>Dựng ở cấp 1. Chạy với 10–20 trường hợp cũ đã biết kết quả đúng. Sửa chỉ dẫn đến khi đầu ra ổn định.</td><td>Chỉ dẫn phiên bản 1; danh sách lỗi đã sửa.</td></tr>
-    <tr><td>Tuần 3 · Chạy có giám sát</td><td>Dùng cho việc thật trong phạm vi nhỏ (1 vị trí, 1 bộ phận). Người duyệt mọi đầu ra, ghi nhật ký lỗi.</td><td>Nhật ký chạy thật; số liệu thời gian.</td></tr>
-    <tr><td>Tuần 4 · Đánh giá</td><td>So sánh với hiện trạng. Hỏi người dùng thấy gì. Quyết định: dừng, tiếp tục cấp 1, hay nâng lên cấp 2.</td><td>Báo cáo 1 trang và quyết định tiếp theo.</td></tr>
+    <tr><th>Tuần</th><th>Việc cần làm</th><th>Kết quả cuối giai đoạn</th></tr>
+    <tr><td>Tuần 1 · Khảo sát và thiết kế</td><td>Đo hiện trạng các việc lặp lại: thời gian, khối lượng, lỗi. Vẽ mô hình Phòng Nhân sự AI Agent của doanh nghiệp theo Phần 02, xếp thứ tự 6 Agent. Gom tài liệu bản mới nhất vào kho tri thức. Viết Bản mô tả cho Agent đầu tiên và chạy thử trên dữ liệu mẫu.</td><td>Mô hình và thứ tự triển khai được lãnh đạo duyệt; Agent đầu tiên chạy thử.</td></tr>
+    <tr><td>Tuần 2 · Agent đầu tiên chạy thật</td><td>Dùng cho việc thật, người duyệt mọi đầu ra quan trọng, ghi nhật ký lỗi và sửa chỉ dẫn. Chuẩn hóa chỉ dẫn thành AI Skill để dùng lại.</td><td>Agent đầu tiên chạy thật; mẫu chuẩn để nhân rộng.</td></tr>
+    <tr><td>Tuần 3–4 · Mở rộng song song</td><td>Viết Bản mô tả và dựng các Agent tiếp theo theo thứ tự đã duyệt, dùng chung kho tri thức và AI Skill. Mỗi Agent có người phụ trách và điểm duyệt riêng.</td><td>Các Agent chuyên môn chạy thật theo từng mảng.</td></tr>
+    <tr><td>Tuần 5–6 · Hoàn thiện và bàn giao</td><td>Dựng Agent điều phối, nối workflow giữa các Agent. Ban hành quy chế theo Phần 05. So sánh trước – sau, đào tạo đội ngũ tự vận hành.</td><td>Phòng Nhân sự AI Agent vận hành; quy chế; báo cáo trước – sau.</td></tr>
   </table>
 
   <h3>Bảng đo trước – sau</h3>
   <table class="score">
-    <tr><th>Chỉ số</th><th>Trước khi dùng Agent</th><th>Sau 30 ngày</th><th>Ghi chú</th></tr>
+    <tr><th>Chỉ số (cho từng Agent)</th><th>Trước khi dùng Agent</th><th>Sau 6 tuần</th><th>Ghi chú</th></tr>
     <tr><td>Thời gian cho mỗi lần làm việc này</td><td></td><td></td><td></td></tr>
     <tr><td>Số lần làm mỗi tuần</td><td></td><td></td><td></td></tr>
     <tr><td>Số lỗi phát hiện khi duyệt</td><td></td><td></td><td></td></tr>
     <tr><td>Mức hài lòng của người dùng (1–5)</td><td></td><td></td><td></td></tr>
     <tr><td>Số lần phải dừng hoặc làm lại thủ công</td><td></td><td></td><td></td></tr>
   </table>
-  <div class="note"><b>Khi nào nên dừng:</b> Agent sai lặp lại ở cùng một chỗ sau 2 lần sửa chỉ dẫn; người duyệt mất nhiều thời gian hơn tự làm; hoặc việc đó cần dữ liệu nhạy cảm mà nền tảng hiện tại chưa đáp ứng yêu cầu bảo mật.</div>
+  <div class="note"><b>Khi nào tạm dừng một Agent:</b> Agent sai lặp lại ở cùng một chỗ sau 2 lần sửa chỉ dẫn; người duyệt mất nhiều thời gian hơn tự làm; hoặc việc đó cần dữ liệu nhạy cảm mà nền tảng hiện tại chưa đáp ứng yêu cầu bảo mật. Các Agent khác vẫn chạy bình thường.</div>
 </section>
 
 <!-- ================= 05 GOVERNANCE ================= -->
@@ -532,15 +556,15 @@ Yêu cầu đầu ra: dạng bảng cho phần 2, các phần còn lại dạng 
 <section class="page end">
   <div class="box2">
     <div class="sec-kicker">Bước tiếp theo</div>
-    <h2>Muốn đưa AI Agent vào Phòng Nhân sự bài bản?</h2>
-    <p>AIHR Academy có bốn chương trình đào tạo thực chiến, đăng ký độc lập theo năng lực đầu vào:</p>
+    <h2>Xây dựng Phòng Nhân sự AI Agent cùng AIHR</h2>
+    <p>Lộ trình 4 năng lực, mỗi năng lực tương ứng một khóa học AIHR Academy (đăng ký độc lập, không bắt buộc học đủ bốn khóa):</p>
     <ul class="end-courses">
-      <li><b>AIHR.01 – AI for HR Professionals:</b> ứng dụng AI toàn diện trong nghiệp vụ nhân sự, phân tích dữ liệu và báo cáo quản trị.</li>
-      <li><b>AIHR.02 – AI HR Agent &amp; Automation:</b> xây dựng AI Agent và tự động hóa nghiệp vụ nhân sự có kiểm soát.</li>
-      <li><b>AIHR.03 – AIHR Vibe Coding Bootcamp:</b> tự xây dựng ứng dụng nhân sự phiên bản MVP bằng AI.</li>
-      <li><b>AIHR.04 – AI HR Workforce Architect:</b> kiến trúc và xây dựng đội ngũ nhân sự AI.</li>
+      <li><b>Bước 1 · AIHR.01 – AI for HR Professionals:</b> ứng dụng AI toàn diện trong nghiệp vụ nhân sự, phân tích dữ liệu và báo cáo quản trị.</li>
+      <li><b>Bước 2 · AIHR.02 – AI HR Agent &amp; Automation:</b> xây dựng AI Agent và tự động hóa nghiệp vụ nhân sự có kiểm soát.</li>
+      <li><b>Bước 3 · AIHR.03 – AIHR Vibe Coding Bootcamp:</b> tự xây dựng ứng dụng nhân sự phiên bản MVP bằng AI.</li>
+      <li><b>Bước 4 · AIHR.04 – AI HR Workforce Architect:</b> kiến trúc và xây dựng đội ngũ nhân sự AI.</li>
     </ul>
-    <p>Ngoài đào tạo, AIHR tư vấn và đồng hành doanh nghiệp: <b>AIHR Agent Sprint</b> (4–6 tuần xây dựng xong Phòng Nhân sự AI Agent, Agent đầu tiên chạy thật từ tuần thứ 2) và <b>Quản trị AI Agent</b> (quy chế, phân quyền dữ liệu, điểm duyệt).</p>
+    <p>Tư vấn triển khai cho doanh nghiệp: <b>AIHR Agent Sprint</b> (4–6 tuần xây dựng xong Phòng Nhân sự AI Agent, Agent đầu tiên chạy thật từ tuần thứ 2) và <b>Quản trị AI Agent</b> (quy chế, phân quyền dữ liệu, điểm duyệt).</p>
     <p><b>Chuyên gia:</b> Ngô Phú Mạnh – HRD &amp; AI HR Architect<br>
        <b>Website:</b> aihr.com.vn<br>
        <b>Zalo:</b> 098 342 3822</p>
